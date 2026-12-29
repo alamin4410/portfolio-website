@@ -1,0 +1,52 @@
+"use client";
+
+import React, { useState } from "react";
+import type { ProjectItem } from "@/data/portfolio";
+import { CursorSpotlight } from "@/components/CursorSpotlight";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { ProjectGrid } from "@/components/ProjectGrid";
+import { ProjectDrawer } from "@/components/ProjectDrawer";
+import { GitHubPulse } from "@/components/GitHubPulse";
+import { ExperienceAndSkills } from "@/components/ExperienceAndSkills";
+import { Testimonials } from "@/components/Testimonials";
+import { ContactSection } from "@/components/ContactSection";
+import { TelemetryFooter } from "@/components/TelemetryFooter";
+import { CommandPalette } from "@/components/CommandPalette";
+import { AiAssistant } from "@/components/AiAssistant";
+
+export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  return (
+    <div className="relative min-h-screen">
+      <CursorSpotlight />
+      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+
+      <main className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+        <Hero />
+        <ProjectGrid projects={projects} onSelectProject={setSelectedProject} />
+        <GitHubPulse />
+        <ExperienceAndSkills />
+        <Testimonials />
+        <ContactSection />
+        <TelemetryFooter onOpenCommand={() => setCommandOpen(true)} />
+      </main>
+
+      <ProjectDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        projects={projects}
+        onSelectProject={setSelectedProject}
+      />
+
+      <AiAssistant />
+    </div>
+  );
+}
