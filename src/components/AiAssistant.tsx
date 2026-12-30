@@ -61,7 +61,7 @@ export function AiAssistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -167,7 +167,7 @@ export function AiAssistant() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close AI Assistant" : "Open AI Portfolio Assistant"}
-        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-semibold text-[var(--accent-fg)] shadow-lg transition-transform hover:scale-105 cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs font-semibold text-[var(--accent-fg)] shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
         <Bot className="w-4 h-4" aria-hidden="true" />
         <span>{t.btn}</span>

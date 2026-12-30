@@ -34,7 +34,7 @@ export function TelemetryFooter({ onOpenCommand }: { onOpenCommand: () => void }
   }, [lang]);
 
   return (
-    <footer className="border-t border-[var(--border)] py-8 text-xs font-mono text-[var(--fg-subtle)]">
+    <footer className="border-t border-[var(--border)] pt-8 pb-20 sm:py-8 text-xs font-mono text-[var(--fg-subtle)]">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />

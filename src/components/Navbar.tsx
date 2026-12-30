@@ -49,10 +49,10 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   };
 
   return (
-    <header className="sticky top-4 z-40 mx-auto max-w-5xl px-4 sm:px-6">
+    <header className="sticky top-3 sm:top-4 z-40 mx-auto max-w-5xl px-3 sm:px-6">
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/85 px-3.5 sm:px-4 py-2 backdrop-blur-md shadow-sm"
+        className="flex items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm"
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -61,10 +61,10 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-xs font-bold text-[var(--accent)]">
             {portfolioData.profile.name.slice(0, 2).toUpperCase()}
           </span>
-          <span className="hidden sm:inline">{portfolioData.profile.name}</span>
+          <span className="text-xs sm:text-sm font-semibold">{portfolioData.profile.name}</span>
         </button>
 
-        {/* Desktop & Landscape Tablet Links */}
+        {/* Tablet & Desktop Inline Links */}
         <ul className="hidden md:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -96,27 +96,26 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <button
             onClick={toggleLang}
             aria-label={lang === "en" ? "Switch to Bengali" : "Switch to English"}
-            title={lang === "en" ? "বাংলায় দেখুন" : "View in English"}
             className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
             <Languages className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
             <span>{t.langLabel}</span>
           </button>
 
+          {/* Cmd+K & Accent Picker: shown directly on Tablet/Desktop, tucked inside menu on Mobile */}
           <button
             onClick={onOpenCommand}
             aria-label="Open Command Palette (Ctrl+K or Cmd+K)"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-mono text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-mono text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
             <Command className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">K</span>
+            <span>K</span>
           </button>
 
-          <div className="relative">
+          <div className="relative hidden sm:block">
             <button
               onClick={() => setShowPalette((v) => !v)}
               aria-label="Customize accent color"
-              title="Customize accent color"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <Palette className="w-3.5 h-3.5" aria-hidden="true" />
@@ -136,7 +135,6 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
                       setShowPalette(false);
                     }}
                     aria-label={`Select ${opt.label} accent`}
-                    title={opt.label}
                     className={`h-5 w-5 rounded-full transition-transform cursor-pointer ${
                       accent === opt.id
                         ? "scale-115 ring-2 ring-[var(--fg)] ring-offset-2 ring-offset-[var(--bg-elevated)]"
@@ -152,7 +150,6 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <button
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Light mode" : "Dark mode"}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
             {theme === "dark" ? (
@@ -162,7 +159,6 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
             )}
           </button>
 
-          {/* Mobile & Portrait Tablet Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -174,15 +170,15 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
         </div>
       </nav>
 
-      {/* Mobile / Tablet Dropdown Menu */}
+      {/* Dedicated Mobile / Portrait Tablet Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/95 p-2 backdrop-blur-md shadow-lg"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.15 }}
+            className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/95 p-3 backdrop-blur-md shadow-xl space-y-3"
           >
             <ul className="grid grid-cols-2 gap-1.5">
               {navItems.map((item) => {
@@ -194,7 +190,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
                       className={`w-full rounded-xl px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
-                          : "text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
+                          : "bg-[var(--bg-subtle)]/60 text-[var(--fg)] hover:bg-[var(--bg-subtle)]"
                       }`}
                     >
                       {item.label}
@@ -203,6 +199,34 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
                 );
               })}
             </ul>
+
+            <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+              <div className="flex items-center gap-2">
+                {ACCENT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    onClick={() => setAccent(opt.id)}
+                    aria-label={`Select ${opt.label} accent`}
+                    className={`h-5 w-5 rounded-full cursor-pointer ${
+                      accent === opt.id
+                        ? "ring-2 ring-[var(--fg)] ring-offset-2 ring-offset-[var(--bg-elevated)]"
+                        : ""
+                    }`}
+                    style={{ backgroundColor: opt.swatch }}
+                  />
+                ))}
+              </div>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommand();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-[11px] font-mono text-[var(--fg-muted)] cursor-pointer"
+              >
+                <Command className="w-3 h-3" />
+                <span>Quick Menu</span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

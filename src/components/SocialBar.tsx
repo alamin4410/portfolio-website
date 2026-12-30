@@ -68,31 +68,34 @@ function SocialIcon({ id }: { id: string }) {
 
 export function SocialBar({ showLabels = false }: { showLabels?: boolean }) {
   return (
-    <div className="flex flex-wrap items-center gap-2.5" aria-label="Social media links">
+    <div
+      className="grid grid-cols-5 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5"
+      aria-label="Social media links"
+    >
       {portfolioData.socials.map((social) => (
-        <Magnetic key={social.id} strength={0.25}>
+        <Magnetic key={social.id} strength={0.22}>
           <a
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${social.label} (${social.handle})`}
             title={social.label}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-2.5 sm:px-3 sm:py-2 text-xs font-medium text-[var(--fg-muted)] shadow-xs transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <SocialIcon id={social.id} />
-            {showLabels && <span>{social.label}</span>}
+            {showLabels && <span className="hidden sm:inline">{social.label}</span>}
           </a>
         </Magnetic>
       ))}
-      <Magnetic strength={0.25}>
+      <Magnetic strength={0.22}>
         <a
           href={`mailto:${portfolioData.profile.email}`}
           aria-label={`Email ${portfolioData.profile.email}`}
           title="Send Email"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-2.5 sm:px-3 sm:py-2 text-xs font-medium text-[var(--fg-muted)] shadow-xs transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <Mail className="w-4 h-4" aria-hidden="true" />
-          {showLabels && <span>Email</span>}
+          {showLabels && <span className="hidden sm:inline">Email</span>}
         </a>
       </Magnetic>
     </div>

@@ -26,26 +26,26 @@ export function Hero() {
   };
 
   return (
-    <section id="about" className="pt-16 pb-14 sm:pt-24 sm:pb-20">
+    <section id="about" className="pt-8 pb-10 sm:pt-14 sm:pb-16 lg:pt-22 lg:pb-20">
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="space-y-7"
+        className="space-y-5 sm:space-y-6 lg:space-y-7"
       >
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] shadow-xs">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-[var(--fg-muted)] shadow-xs">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span>{t.availability}</span>
+          <span className="truncate">{t.availability}</span>
         </div>
 
-        <div className="space-y-3">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
+        <div className="space-y-2.5 sm:space-y-3">
+          <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[var(--accent)]">
             {t.nameRole}
           </p>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.24] text-[var(--fg)] max-w-3xl">
+          <h1 className="text-[27px] leading-[1.2] sm:text-4xl sm:leading-[1.2] lg:text-5xl lg:leading-[1.18] font-bold tracking-tight text-[var(--fg)] max-w-3xl">
             {t.headlinePrefix}{" "}
             <span className="relative inline-block text-[var(--accent)]">
               {t.headlineHighlight}
@@ -63,7 +63,7 @@ export function Hero() {
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.9, delay: 0.25, ease: "easeOut" }}
+                  transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
                 />
               </svg>
             </span>{" "}
@@ -71,7 +71,7 @@ export function Hero() {
           </h1>
         </div>
 
-        <div className="max-w-2xl space-y-3">
+        <div className="max-w-2xl space-y-2.5 sm:space-y-3">
           <div className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] p-0.5 text-xs">
             <button
               onClick={() => setBioMode("short")}
@@ -96,15 +96,15 @@ export function Hero() {
           </div>
 
           {bioMode === "short" ? (
-            <p className="text-base sm:text-lg leading-relaxed text-[var(--fg-muted)]">
+            <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--fg-muted)]">
               {t.shortBio}
             </p>
           ) : (
             <motion.div
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="space-y-2.5 text-sm sm:text-base leading-relaxed text-[var(--fg-muted)]"
+              transition={{ duration: 0.15 }}
+              className="space-y-2 text-sm sm:text-base leading-relaxed text-[var(--fg-muted)]"
             >
               {t.detailedBio.map((para, idx) => (
                 <p key={idx}>{para}</p>
@@ -113,11 +113,12 @@ export function Hero() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Magnetic>
+        {/* Mobile: clean full-width stacked CTAs; Tablet & Desktop: inline */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+          <Magnetic className="w-full sm:w-auto">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 sm:py-2.5 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>{t.hireMe}</span>
@@ -125,10 +126,10 @@ export function Hero() {
             </a>
           </Magnetic>
 
-          <Magnetic>
+          <Magnetic className="w-full sm:w-auto">
             <button
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shadow-xs"
             >
               {copied ? (
                 <>
@@ -138,27 +139,31 @@ export function Hero() {
               ) : (
                 <>
                   <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>{portfolioData.profile.email}</span>
+                  <span className="truncate">{portfolioData.profile.email}</span>
                 </>
               )}
             </button>
           </Magnetic>
         </div>
 
+        {/* Dedicated Responsive Social Bar */}
         <div className="pt-1">
           <SocialBar showLabels />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[var(--border)]">
+        {/* Metrics: 2x2 on Mobile & Tablet, 4-col on Desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-[var(--border)]">
           {t.metrics.map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 shadow-xs"
+              className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-xs"
             >
-              <div className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
+              <div className="text-lg sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
                 {m.value}
               </div>
-              <div className="text-xs text-[var(--fg-muted)] mt-0.5">{m.label}</div>
+              <div className="text-[11px] sm:text-xs text-[var(--fg-muted)] mt-0.5">
+                {m.label}
+              </div>
             </div>
           ))}
         </div>
