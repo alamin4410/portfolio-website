@@ -69,7 +69,7 @@ export function AiAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 w-[340px] sm:w-[370px] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl"
+            className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[370px] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl"
             role="dialog"
             aria-label="AI Portfolio Assistant"
           >

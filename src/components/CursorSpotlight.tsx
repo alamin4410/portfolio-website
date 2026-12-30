@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 
 export function CursorSpotlight() {
-  const [pos, setPos] = useState({ x: -1000, y: -1000 });
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -13,11 +13,22 @@ export function CursorSpotlight() {
   });
 
   useEffect(() => {
+    const el = spotlightRef.current;
+    if (!el) return;
+
+    let rafId = 0;
     const handleMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        el.style.background = `radial-gradient(620px circle at ${e.clientX}px ${e.clientY}px, var(--accent-glow), transparent 75%)`;
+      });
     };
+
     window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("mousemove", handleMove);
+    };
   }, []);
 
   return (
@@ -28,11 +39,9 @@ export function CursorSpotlight() {
         aria-hidden="true"
       />
       <div
+        ref={spotlightRef}
         className="pointer-events-none fixed inset-0 z-30 hidden md:block"
         aria-hidden="true"
-        style={{
-          background: `radial-gradient(620px circle at ${pos.x}px ${pos.y}px, var(--accent-glow), transparent 75%)`,
-        }}
       />
     </>
   );

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { Command, Languages, Moon, Sun, Palette } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { Command, Languages, Menu, Moon, Palette, Sun, X } from "lucide-react";
 import { ACCENT_OPTIONS, useTheme } from "./ThemeProvider";
 import { portfolioData } from "@/data/portfolio";
 import { uiCopy } from "@/data/translations";
@@ -11,6 +11,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const { theme, toggleTheme, accent, setAccent, lang, toggleLang } = useTheme();
   const [activeSection, setActiveSection] = useState("about");
   const [showPalette, setShowPalette] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = uiCopy[lang].nav;
   const navItems = [
@@ -43,6 +44,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   }, []);
 
   const scrollTo = (id: string) => {
+    setMobileMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -50,7 +52,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
     <header className="sticky top-4 z-40 mx-auto max-w-5xl px-4 sm:px-6">
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/85 px-4 py-2 backdrop-blur-md shadow-sm"
+        className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/85 px-3.5 sm:px-4 py-2 backdrop-blur-md shadow-sm"
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -62,6 +64,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <span className="hidden sm:inline">{portfolioData.profile.name}</span>
         </button>
 
+        {/* Desktop & Landscape Tablet Links */}
         <ul className="hidden md:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -90,7 +93,6 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
         </ul>
 
         <div className="flex items-center gap-1.5 relative">
-          {/* Language Switcher (EN / বাংলা) */}
           <button
             onClick={toggleLang}
             aria-label={lang === "en" ? "Switch to Bengali" : "Switch to English"}
@@ -159,8 +161,51 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
               <Moon className="w-3.5 h-3.5" aria-hidden="true" />
             )}
           </button>
+
+          {/* Mobile & Portrait Tablet Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile / Tablet Dropdown Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="md:hidden mt-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/95 p-2 backdrop-blur-md shadow-lg"
+          >
+            <ul className="grid grid-cols-2 gap-1.5">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <button
+                      onClick={() => scrollTo(item.id)}
+                      className={`w-full rounded-xl px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                          : "text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--fg)]"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
