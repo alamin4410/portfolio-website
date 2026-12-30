@@ -23,7 +23,7 @@ export const ACCENT_OPTIONS: { id: AccentColor; label: string; swatch: string }[
 ];
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
   const [accent, setAccentState] = useState<AccentColor>("teal");
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setThemeState(savedTheme);
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
       } else {
-        document.documentElement.classList.add("dark");
+        document.documentElement.classList.remove("dark");
       }
 
       if (savedAccent && ["teal", "indigo", "amber", "rose"].includes(savedAccent)) {
