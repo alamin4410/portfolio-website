@@ -54,10 +54,10 @@ export function GitHubPulse() {
   return (
     <section className="py-12 border-t border-[var(--border)]">
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.4 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.16 }}
         className="space-y-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">

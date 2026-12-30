@@ -75,10 +75,10 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-14 sm:py-20 border-t border-[var(--border)]">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.16 }}
         className="grid grid-cols-1 lg:grid-cols-12 gap-10"
       >
         <div className="lg:col-span-5 space-y-6">

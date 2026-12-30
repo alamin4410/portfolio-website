@@ -40,10 +40,10 @@ export function ProjectGrid({
   return (
     <section id="projects" className="py-14 sm:py-20 border-t border-[var(--border)]">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.18 }}
         className="space-y-8"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -90,13 +90,13 @@ export function ProjectGrid({
         </div>
 
         <div className="group/list grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredProjects.map((project, index) => (
+          {filteredProjects.map((project) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.35, delay: index * 0.05 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.15 }}
               onClick={() => onSelectProject(project)}
               className="group relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-xs transition-all duration-300 cursor-pointer hover:border-[var(--accent)]/60 hover:shadow-md md:group-hover/list:opacity-55 md:hover:!opacity-100"
             >

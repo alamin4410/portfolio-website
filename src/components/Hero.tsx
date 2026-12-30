@@ -28,9 +28,9 @@ export function Hero() {
   return (
     <section id="about" className="pt-16 pb-14 sm:pt-24 sm:pb-20">
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
         className="space-y-7"
       >
         <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] shadow-xs">

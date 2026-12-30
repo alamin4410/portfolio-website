@@ -1,19 +1,8 @@
 "use client";
 
 import React from "react";
-import { ReactLenis } from "lenis/react";
 
+// Native 1:1 instant scrolling (zero wheel-hijack lag)
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.085,
-        duration: 1.1,
-        smoothWheel: true,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }
