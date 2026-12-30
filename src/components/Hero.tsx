@@ -41,33 +41,20 @@ export function Hero() {
           <span className="truncate">{t.availability}</span>
         </div>
 
-        <div className="space-y-2.5 sm:space-y-3">
+        <div className="space-y-3">
           <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[var(--accent)]">
             {t.nameRole}
           </p>
-          <h1 className="text-[27px] leading-[1.2] sm:text-4xl sm:leading-[1.2] lg:text-5xl lg:leading-[1.18] font-bold tracking-tight text-[var(--fg)] max-w-3xl">
-            {t.headlinePrefix}{" "}
-            <span className="relative inline-block text-[var(--accent)]">
-              {t.headlineHighlight}
-              <svg
-                viewBox="0 0 320 14"
-                fill="none"
-                className="hidden sm:block absolute -bottom-1.5 left-0 w-full h-2.5 text-[var(--accent)]/80"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <motion.path
-                  d="M2 10.5C75 3.5 190 2 318 9.5"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-                />
-              </svg>
-            </span>{" "}
-            {t.headlineSuffix}
+          <h1
+            className="tracking-tight text-[var(--fg)] max-w-4xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            <span className="block echo-outline text-5xl sm:text-6xl lg:text-[72px] font-extrabold leading-[1.02] tracking-tight">
+              {t.headlineEcho}
+            </span>
+            <span className="block mt-1 text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] tracking-tight">
+              {t.headlineSolid}
+            </span>
           </h1>
         </div>
 

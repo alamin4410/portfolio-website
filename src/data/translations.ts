@@ -11,14 +11,13 @@ export const uiCopy = {
     },
     hero: {
       availability: "Available for freelance & select projects",
-      nameRole: "Al-Amin · Full-Stack Developer & Design Engineer",
-      headlinePrefix: "I design and engineer",
-      headlineHighlight: "high-converting web products",
-      headlineSuffix: "that feel effortless to use.",
+      nameRole: "Al-Amin · Full-Stack & Design Engineer",
+      headlineEcho: "CRAFTING",
+      headlineSolid: "high-converting web products.",
       shortBioBtn: "Short Bio",
       fullStoryBtn: "Full Story",
       shortBio:
-        "I partner with founders, agencies, and product teams to turn complex ideas into fast, accessible, and visually refined web applications—combining clean engineering with thoughtful motion.",
+        "Turning complex ideas into fast, accessible web apps—combining clean engineering with thoughtful motion.",
       detailedBio: [
         "Over the past 4+ years, I have shipped production web apps, SaaS dashboards, e-commerce experiences, and AI-powered automation tools for clients worldwide.",
         "My workflow bridges UI/UX craft and full-stack architecture: from designing responsive component systems in Figma & Tailwind CSS to building type-safe APIs with Next.js, TypeScript, and modern databases.",
@@ -195,14 +194,13 @@ export const uiCopy = {
     },
     hero: {
       availability: "ফ্রিল্যান্স ও নতুন প্রজেক্টের জন্য অ্যাভেইলেবল",
-      nameRole: "আল-আমিন · ফুল-স্ট্যাক ডেভেলপার ও ডিজাইন ইঞ্জিনিয়ার",
-      headlinePrefix: "আমি ডিজাইন ও তৈরি করি",
-      headlineHighlight: "হাই-কনভার্টিং ওয়েব প্রোডাক্ট",
-      headlineSuffix: "যা ব্যবহার করতে দারুণ সহজ ও দ্রুত।",
+      nameRole: "আল-আমিন · ফুল-স্ট্যাক ও ডিজাইন ইঞ্জিনিয়ার",
+      headlineEcho: "CRAFTING",
+      headlineSolid: "হাই-কনভার্টিং ওয়েব প্রোডাক্ট।",
       shortBioBtn: "সংক্ষিপ্ত বায়ো",
       fullStoryBtn: "বিস্তারিত",
       shortBio:
-        "আমি ফাউন্ডার, এজেন্সি ও প্রোডাক্ট টিমের সাথে কাজ করে জটিল আইডিয়াকে দ্রুত, অ্যাক্সেসিবল ও আধুনিক ওয়েব অ্যাপ্লিকেশনে রূপান্তর করি—ক্লিন ইঞ্জিনিয়ারিংয়ের সাথে সূক্ষ্ম মোশনের সমন্বয়ে।",
+        "জটিল আইডিয়াকে দ্রুত, অ্যাক্সেসিবল ও আধুনিক ওয়েব অ্যাপে রূপান্তর করি—ক্লিন ইঞ্জিনিয়ারিং ও সূক্ষ্ম মোশনের সমন্বয়ে।",
       detailedBio: [
         "গত ৪+ বছরে আমি বিশ্বজুড়ে ক্লায়েন্টদের জন্য প্রোডাকশন ওয়েব অ্যাপ, SaaS ড্যাশবোর্ড, ই-কমার্স স্টোর এবং AI অটোমেশন টুল তৈরি করেছি।",
         "আমার কাজের ধারা UI/UX ডিজাইন ও ফুল-স্ট্যাক আর্কিটেকচারকে একসাথে মেলায়: Figma ও Tailwind CSS-এ রেসপন্সিভ ডিজাইন থেকে শুরু করে Next.js, TypeScript ও আধুনিক ডাটাবেজে টাইপ-সেফ API তৈরি পর্যন্ত।",
