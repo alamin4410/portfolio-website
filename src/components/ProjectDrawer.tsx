@@ -4,6 +4,8 @@ import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, CheckCircle2, FolderGit2, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
+import { bnProjectOverrides, uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 export function ProjectDrawer({
   project,
@@ -12,6 +14,9 @@ export function ProjectDrawer({
   project: ProjectItem | null;
   onClose: () => void;
 }) {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].projects;
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -21,9 +26,14 @@ export function ProjectDrawer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [project, onClose]);
 
+  const localized =
+    project && lang === "bn" && bnProjectOverrides[project.id]
+      ? { ...project, ...bnProjectOverrides[project.id] }
+      : project;
+
   return (
     <AnimatePresence>
-      {project && (
+      {localized && (
         <>
           <motion.div
             initial={{ opacity: 0 }}
@@ -37,7 +47,7 @@ export function ProjectDrawer({
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label={`${project.title} case study`}
+            aria-label={`${localized.title} case study`}
             data-lenis-prevent
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -48,14 +58,14 @@ export function ProjectDrawer({
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-[var(--border)]">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
-                  <span>{project.category}</span>
+                  <span>{t.categories[localized.category]}</span>
                   <span>·</span>
-                  <span>{project.year}</span>
+                  <span>{localized.year}</span>
                   <span>·</span>
-                  <span>{project.metric}</span>
+                  <span>{localized.metric}</span>
                 </div>
-                <h2 className="text-2xl font-bold text-[var(--fg)]">{project.title}</h2>
-                <p className="text-sm text-[var(--fg-muted)]">{project.tagline}</p>
+                <h2 className="text-2xl font-bold text-[var(--fg)]">{localized.title}</h2>
+                <p className="text-sm text-[var(--fg-muted)]">{localized.tagline}</p>
               </div>
               <button
                 onClick={onClose}
@@ -69,36 +79,36 @@ export function ProjectDrawer({
             <div className="py-6 space-y-6">
               <div className="space-y-2">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                  The Problem
+                  {t.drawerProblem}
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--fg-muted)]">
-                  {project.problem}
+                  {localized.problem}
                 </p>
               </div>
 
               <div className="space-y-2">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                  Engineering & Design Solution
+                  {t.drawerSolution}
                 </h3>
                 <p className="text-sm leading-relaxed text-[var(--fg-muted)]">
-                  {project.solution}
+                  {localized.solution}
                 </p>
               </div>
 
               <div className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-4 space-y-1.5">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">
-                  Measurable Impact
+                  {t.drawerImpact}
                 </h3>
-                <p className="text-sm font-medium text-[var(--fg)]">{project.impact}</p>
+                <p className="text-sm font-medium text-[var(--fg)]">{localized.impact}</p>
               </div>
 
-              {project.highlights.length > 0 && (
+              {localized.highlights.length > 0 && (
                 <div className="space-y-3">
                   <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                    Key Highlights
+                    {t.drawerHighlights}
                   </h3>
                   <ul className="space-y-2">
-                    {project.highlights.map((item) => (
+                    {localized.highlights.map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-2.5 text-sm text-[var(--fg-muted)]"
@@ -116,10 +126,10 @@ export function ProjectDrawer({
 
               <div className="space-y-2.5">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                  Tech Stack
+                  {t.drawerStack}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
+                  {localized.stack.map((tech) => (
                     <span
                       key={tech}
                       className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-mono text-[var(--fg-muted)]"
@@ -133,22 +143,22 @@ export function ProjectDrawer({
 
             <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
               <a
-                href={project.liveUrl}
+                href={localized.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
               >
-                <span>View Live Project</span>
+                <span>{t.viewLive}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
-                href={project.githubUrl}
+                href={localized.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-5 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
                 <FolderGit2 className="w-4 h-4" />
-                <span>Source Code</span>
+                <span>{t.sourceCode}</span>
               </a>
             </div>
           </motion.aside>

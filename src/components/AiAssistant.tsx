@@ -3,28 +3,27 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bot, Send, Sparkles, X } from "lucide-react";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 interface ChatMessage {
   role: "user" | "assistant";
   text: string;
 }
 
-const SUGGESTED_PROMPTS = [
-  "What tech stack do you use?",
-  "Tell me about your recent projects",
-  "How can I hire or contact you?",
-];
-
 export function AiAssistant() {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].ai;
+
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: "assistant",
-      text: "Hi! I'm Al-Amin's AI Portfolio Assistant. Ask me about his skills, projects, availability, or how to start a project together.",
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+
+  const displayMessages: ChatMessage[] = [
+    { role: "assistant", text: t.greeting },
+    ...messages,
+  ];
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -81,10 +80,10 @@ export function AiAssistant() {
                 </span>
                 <div>
                   <div className="text-xs font-semibold text-[var(--fg)]">
-                    Ask AI about Al-Amin
+                    {t.title}
                   </div>
                   <div className="text-[10px] font-mono text-[var(--fg-subtle)]">
-                    Grounded in live portfolio data
+                    {t.subtitle}
                   </div>
                 </div>
               </div>
@@ -101,7 +100,7 @@ export function AiAssistant() {
               data-lenis-prevent
               className="max-h-72 overflow-y-auto p-4 space-y-3 text-xs"
             >
-              {messages.map((m, idx) => (
+              {displayMessages.map((m, idx) => (
                 <div
                   key={idx}
                   className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
@@ -120,13 +119,13 @@ export function AiAssistant() {
 
               {loading && (
                 <div className="text-[11px] font-mono text-[var(--fg-subtle)]">
-                  Thinking...
+                  {t.thinking}
                 </div>
               )}
             </div>
 
             <div className="px-3 pb-2 flex flex-wrap gap-1.5">
-              {SUGGESTED_PROMPTS.map((p) => (
+              {t.prompts.map((p) => (
                 <button
                   key={p}
                   type="button"
@@ -149,7 +148,7 @@ export function AiAssistant() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask a question..."
+                placeholder={t.placeholder}
                 className="flex-1 bg-transparent px-2 py-1 text-xs text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
               />
               <button
@@ -171,7 +170,7 @@ export function AiAssistant() {
         className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-semibold text-[var(--accent-fg)] shadow-lg transition-transform hover:scale-105 cursor-pointer"
       >
         <Bot className="w-4 h-4" aria-hidden="true" />
-        <span>Ask AI</span>
+        <span>{t.btn}</span>
       </button>
     </div>
   );

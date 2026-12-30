@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, GitFork, Star, Terminal } from "lucide-react";
 import { portfolioData, type FallbackRepo } from "@/data/portfolio";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 interface GitHubApiRepo {
   name: string;
@@ -15,6 +17,8 @@ interface GitHubApiRepo {
 }
 
 export function GitHubPulse() {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].github;
   const [repos, setRepos] = useState<FallbackRepo[]>(portfolioData.fallbackRepos);
   const [isLive, setIsLive] = useState(false);
 
@@ -60,10 +64,10 @@ export function GitHubPulse() {
           <div className="space-y-1">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
               <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>GitHub Pulse {isLive ? "• Live" : "• Highlighted"}</span>
+              <span>{isLive ? t.live : t.highlighted}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
-              Open-Source & Recent Repositories
+              {t.heading}
             </h2>
           </div>
 
@@ -74,7 +78,7 @@ export function GitHubPulse() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
             >
-              <span>View GitHub Profile</span>
+              <span>{t.viewProfile}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
@@ -87,7 +91,7 @@ export function GitHubPulse() {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-colors hover:border-[var(--accent)]/60 flex flex-col justify-between gap-3"
+              className="group rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs transition-colors hover:border-[var(--accent)]/60 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">

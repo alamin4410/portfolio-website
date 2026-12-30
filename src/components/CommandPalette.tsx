@@ -7,6 +7,7 @@ import {
   Copy,
   ExternalLink,
   FolderKanban,
+  Languages,
   Mail,
   Moon,
   Palette,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import { portfolioData, type ProjectItem } from "@/data/portfolio";
 import { ACCENT_OPTIONS, useTheme } from "./ThemeProvider";
+import { bnProjectOverrides, uiCopy } from "@/data/translations";
 
 export function CommandPalette({
   open,
@@ -30,9 +32,12 @@ export function CommandPalette({
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
 }) {
-  const { theme, toggleTheme, setAccent } = useTheme();
+  const { theme, toggleTheme, setAccent, lang, toggleLang } = useTheme();
   const [copiedNotice, setCopiedNotice] = useState(false);
   const router = useRouter();
+
+  const t = uiCopy[lang].cmd;
+  const navT = uiCopy[lang].nav;
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -81,7 +86,7 @@ export function CommandPalette({
             <Search className="w-4 h-4 text-[var(--fg-subtle)]" aria-hidden="true" />
             <Command.Input
               autoFocus
-              placeholder="Jump to section, project, social link, or theme..."
+              placeholder={t.placeholder}
               className="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:outline-none"
             />
             <kbd className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] font-mono text-[var(--fg-subtle)]">
@@ -91,11 +96,11 @@ export function CommandPalette({
 
           <Command.List className="max-h-80 overflow-y-auto p-2 text-sm">
             <Command.Empty className="py-8 text-center text-xs text-[var(--fg-subtle)]">
-              No matching command found.
+              {t.empty}
             </Command.Empty>
 
             <Command.Group
-              heading="Navigation"
+              heading={t.nav}
               className="px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]"
             >
               <Command.Item
@@ -103,28 +108,28 @@ export function CommandPalette({
                 className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
               >
                 <User className="w-4 h-4" />
-                <span>About & Bio</span>
+                <span>{navT.about}</span>
               </Command.Item>
               <Command.Item
                 onSelect={() => jumpTo("projects")}
                 className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
               >
                 <FolderKanban className="w-4 h-4" />
-                <span>Selected Projects</span>
+                <span>{navT.projects}</span>
               </Command.Item>
               <Command.Item
                 onSelect={() => jumpTo("experience")}
                 className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
               >
                 <Briefcase className="w-4 h-4" />
-                <span>Experience & Skills</span>
+                <span>{navT.experience}</span>
               </Command.Item>
               <Command.Item
                 onSelect={() => jumpTo("contact")}
                 className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
-                <span>Contact & Inquiry</span>
+                <span>{navT.contact}</span>
               </Command.Item>
               <Command.Item
                 onSelect={() => {
@@ -139,28 +144,34 @@ export function CommandPalette({
             </Command.Group>
 
             <Command.Group
-              heading="Case Studies"
+              heading={t.cases}
               className="px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]"
             >
-              {projects.map((p) => (
-                <Command.Item
-                  key={p.id}
-                  onSelect={() => {
-                    onOpenChange(false);
-                    onSelectProject(p);
-                  }}
-                  className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
-                >
-                  <span className="truncate">{p.title}</span>
-                  <span className="text-[11px] font-mono text-[var(--fg-subtle)]">
-                    {p.category}
-                  </span>
-                </Command.Item>
-              ))}
+              {projects.map((p) => {
+                const title =
+                  lang === "bn" && bnProjectOverrides[p.id]
+                    ? bnProjectOverrides[p.id].title
+                    : p.title;
+                return (
+                  <Command.Item
+                    key={p.id}
+                    onSelect={() => {
+                      onOpenChange(false);
+                      onSelectProject(p);
+                    }}
+                    className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
+                  >
+                    <span className="truncate">{title}</span>
+                    <span className="text-[11px] font-mono text-[var(--fg-subtle)]">
+                      {p.category}
+                    </span>
+                  </Command.Item>
+                );
+              })}
             </Command.Group>
 
             <Command.Group
-              heading="Socials & Quick Actions"
+              heading={t.socials}
               className="px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]"
             >
               <Command.Item
@@ -186,7 +197,7 @@ export function CommandPalette({
                 >
                   <span className="flex items-center gap-2.5">
                     <ExternalLink className="w-4 h-4" />
-                    <span>Open {s.label}</span>
+                    <span>{s.label}</span>
                   </span>
                   <span className="text-[11px] font-mono text-[var(--fg-subtle)]">
                     {s.handle}
@@ -196,9 +207,20 @@ export function CommandPalette({
             </Command.Group>
 
             <Command.Group
-              heading="Appearance"
+              heading={t.appearance}
               className="px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]"
             >
+              <Command.Item
+                onSelect={() => {
+                  toggleLang();
+                  onOpenChange(false);
+                }}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[var(--fg)] aria-selected:bg-[var(--accent-soft)] aria-selected:text-[var(--accent)] cursor-pointer"
+              >
+                <Languages className="w-4 h-4" />
+                <span>{t.switchLang}</span>
+              </Command.Item>
+
               <Command.Item
                 onSelect={() => {
                   toggleTheme();

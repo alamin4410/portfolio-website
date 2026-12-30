@@ -4,10 +4,14 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Copy, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 import { Magnetic } from "./Magnetic";
 import { SocialBar } from "./SocialBar";
 
 export function Hero() {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].hero;
   const [bioMode, setBioMode] = useState<"short" | "detailed">("short");
   const [copied, setCopied] = useState(false);
 
@@ -29,22 +33,22 @@ export function Hero() {
         transition={{ duration: 0.45, ease: "easeOut" }}
         className="space-y-7"
       >
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)]">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] shadow-xs">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span>{portfolioData.profile.availability}</span>
+          <span>{t.availability}</span>
         </div>
 
         <div className="space-y-3">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-            {portfolioData.profile.name} · {portfolioData.profile.role}
+            {t.nameRole}
           </p>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.24] text-[var(--fg)] max-w-3xl">
-            {portfolioData.profile.headlinePrefix}{" "}
+            {t.headlinePrefix}{" "}
             <span className="relative inline-block text-[var(--accent)]">
-              {portfolioData.profile.headlineHighlight}
+              {t.headlineHighlight}
               <svg
                 viewBox="0 0 320 14"
                 fill="none"
@@ -63,7 +67,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            {portfolioData.profile.headlineSuffix}
+            {t.headlineSuffix}
           </h1>
         </div>
 
@@ -77,7 +81,7 @@ export function Hero() {
                   : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
               }`}
             >
-              Short Bio
+              {t.shortBioBtn}
             </button>
             <button
               onClick={() => setBioMode("detailed")}
@@ -87,13 +91,13 @@ export function Hero() {
                   : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
               }`}
             >
-              Full Story
+              {t.fullStoryBtn}
             </button>
           </div>
 
           {bioMode === "short" ? (
             <p className="text-base sm:text-lg leading-relaxed text-[var(--fg-muted)]">
-              {portfolioData.profile.shortBio}
+              {t.shortBio}
             </p>
           ) : (
             <motion.div
@@ -102,7 +106,7 @@ export function Hero() {
               transition={{ duration: 0.25 }}
               className="space-y-2.5 text-sm sm:text-base leading-relaxed text-[var(--fg-muted)]"
             >
-              {portfolioData.profile.detailedBio.map((para, idx) => (
+              {t.detailedBio.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </motion.div>
@@ -116,7 +120,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
-              <span>Hire Me / Start a Project</span>
+              <span>{t.hireMe}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </Magnetic>
@@ -124,12 +128,12 @@ export function Hero() {
           <Magnetic>
             <button
               onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shadow-xs"
             >
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                  <span>Copied Email!</span>
+                  <span>{t.copiedEmail}</span>
                 </>
               ) : (
                 <>
@@ -146,10 +150,10 @@ export function Hero() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[var(--border)]">
-          {portfolioData.metrics.map((m) => (
+          {t.metrics.map((m) => (
             <div
               key={m.label}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 px-4 py-3"
+              className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 shadow-xs"
             >
               <div className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
                 {m.value}

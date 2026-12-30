@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { portfolioData } from "@/data/portfolio";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 export function ExperienceAndSkills() {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].experience;
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
@@ -20,20 +23,20 @@ export function ExperienceAndSkills() {
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Track Record
+              {t.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)]">
-              Experience
+              {t.heading}
             </h2>
           </div>
 
           <div className="space-y-3">
-            {portfolioData.experience.map((exp, idx) => {
+            {t.items.map((exp, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
                   key={`${exp.company}-${exp.period}`}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] overflow-hidden transition-colors hover:border-[var(--border-strong)]"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs overflow-hidden transition-colors hover:border-[var(--border-strong)]"
                 >
                   <button
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
@@ -86,18 +89,18 @@ export function ExperienceAndSkills() {
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Capabilities
+              {t.capEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)]">
-              Core Stack
+              {t.capHeading}
             </h2>
           </div>
 
           <div className="space-y-4">
-            {portfolioData.skills.map((group) => (
+            {t.skills.map((group) => (
               <div
                 key={group.category}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 space-y-2.5"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs space-y-2.5"
               >
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
                   {group.category}

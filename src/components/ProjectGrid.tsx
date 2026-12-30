@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, FolderGit2, Layers } from "lucide-react";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
+import { bnProjectOverrides, uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 const CATEGORIES: ProjectCategory[] = [
   "All",
@@ -19,12 +21,21 @@ export function ProjectGrid({
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
 }) {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].projects;
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+
+  const localizedProjects = projects.map((p) => {
+    if (lang === "bn" && bnProjectOverrides[p.id]) {
+      return { ...p, ...bnProjectOverrides[p.id] };
+    }
+    return p;
+  });
 
   const filteredProjects =
     activeCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+      ? localizedProjects
+      : localizedProjects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="projects" className="py-14 sm:py-20 border-t border-[var(--border)]">
@@ -38,10 +49,10 @@ export function ProjectGrid({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Selected Work
+              {t.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)]">
-              Projects Built for Impact
+              {t.heading}
             </h2>
           </div>
 
@@ -71,7 +82,7 @@ export function ProjectGrid({
                       className="absolute inset-0 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] shadow-xs -z-10"
                     />
                   )}
-                  {cat}
+                  {t.categories[cat]}
                 </button>
               );
             })}
@@ -87,7 +98,7 @@ export function ProjectGrid({
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.35, delay: index * 0.05 }}
               onClick={() => onSelectProject(project)}
-              className="group relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 transition-all duration-300 cursor-pointer hover:border-[var(--accent)]/60 hover:shadow-md md:group-hover/list:opacity-55 md:hover:!opacity-100"
+              className="group relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-xs transition-all duration-300 cursor-pointer hover:border-[var(--accent)]/60 hover:shadow-md md:group-hover/list:opacity-55 md:hover:!opacity-100"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
@@ -95,7 +106,7 @@ export function ProjectGrid({
                     <div className="flex items-center gap-2 text-xs font-mono text-[var(--fg-subtle)]">
                       <span>{project.year}</span>
                       <span>·</span>
-                      <span>{project.category}</span>
+                      <span>{t.categories[project.category]}</span>
                     </div>
                     <h3 className="text-lg font-semibold text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
@@ -113,11 +124,11 @@ export function ProjectGrid({
 
                 <div className="rounded-xl bg-[var(--bg-subtle)]/70 p-3.5 text-xs space-y-1.5 border border-[var(--border)]">
                   <div>
-                    <span className="font-semibold text-[var(--fg)]">Problem: </span>
+                    <span className="font-semibold text-[var(--fg)]">{t.problemLabel} </span>
                     <span className="text-[var(--fg-muted)]">{project.problem}</span>
                   </div>
                   <div>
-                    <span className="font-semibold text-[var(--accent)]">Impact: </span>
+                    <span className="font-semibold text-[var(--accent)]">{t.impactLabel} </span>
                     <span className="text-[var(--fg-muted)]">{project.impact}</span>
                   </div>
                 </div>
@@ -149,7 +160,7 @@ export function ProjectGrid({
                     className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline cursor-pointer"
                   >
                     <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Case Study</span>
+                    <span>{t.caseStudy}</span>
                   </button>
                   <a
                     href={project.githubUrl}
@@ -167,7 +178,7 @@ export function ProjectGrid({
                     aria-label={`${project.title} live demo`}
                     className="inline-flex items-center gap-0.5 text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   >
-                    <span>Live</span>
+                    <span>{t.live}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>

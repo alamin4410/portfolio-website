@@ -11,18 +11,16 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 import { SocialBar } from "./SocialBar";
 import { Magnetic } from "./Magnetic";
 
-const PROJECT_TYPES = [
-  "Web App / SaaS",
-  "Portfolio / Landing",
-  "AI & Automation",
-  "UI/UX Redesign",
-];
-
 export function ContactSection() {
-  const [selectedType, setSelectedType] = useState(PROJECT_TYPES[0]);
+  const { lang } = useTheme();
+  const t = uiCopy[lang].contact;
+
+  const [selectedIdx, setSelectedIdx] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -30,6 +28,8 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [copied, setCopied] = useState(false);
+
+  const selectedType = t.types[selectedIdx] || t.types[0];
 
   const handleCopy = async () => {
     try {
@@ -84,19 +84,19 @@ export function ContactSection() {
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-              Let&apos;s Work Together
+              {t.eyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)]">
-              Have a project in mind?
+              {t.heading}
             </h2>
             <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-              Tell me a bit about what you&apos;re building. Inquiries are saved directly to my dashboard and I typically reply within a few hours.
+              {t.subtitle}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 space-y-4">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-xs space-y-4">
             <div className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-              Direct Email
+              {t.directEmail}
             </div>
             <div className="flex items-center justify-between gap-3">
               <a
@@ -112,12 +112,12 @@ export function ContactSection() {
                 {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Copied</span>
+                    <span>{t.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Copy</span>
+                    <span>{t.copy}</span>
                   </>
                 )}
               </button>
@@ -128,7 +128,7 @@ export function ContactSection() {
             href={portfolioData.profile.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-emerald-500/60 group"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-xs transition-colors hover:border-emerald-500/60 group"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
@@ -136,7 +136,7 @@ export function ContactSection() {
               </span>
               <div>
                 <div className="text-sm font-semibold text-[var(--fg)] group-hover:text-emerald-500 transition-colors">
-                  Chat on WhatsApp
+                  {t.whatsappTitle}
                 </div>
                 <div className="text-xs font-mono text-[var(--fg-muted)]">
                   {portfolioData.profile.whatsappDisplay}
@@ -148,25 +148,22 @@ export function ContactSection() {
 
           <div className="space-y-2.5">
             <div className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-              Connect Elsewhere
+              {t.connectElsewhere}
             </div>
             <SocialBar showLabels />
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8 shadow-xs">
             {submitted ? (
               <div className="py-10 text-center space-y-4">
                 <CheckCircle2 className="w-10 h-10 text-[var(--accent)] mx-auto" />
                 <h3 className="text-xl font-bold text-[var(--fg)]">
-                  Inquiry Saved!
+                  {t.savedTitle}
                 </h3>
                 <p className="text-sm text-[var(--fg-muted)] max-w-md mx-auto">
-                  Thanks, <span className="font-medium text-[var(--fg)]">{name}</span>. Your{" "}
-                  <span className="font-medium text-[var(--accent)]">{selectedType}</span>{" "}
-                  inquiry has been recorded. I&apos;ll get back to you at{" "}
-                  <span className="font-medium text-[var(--fg)]">{email}</span> soon.
+                  {t.savedDesc} <span className="font-medium text-[var(--fg)]">{email}</span>
                 </p>
                 <button
                   onClick={() => {
@@ -177,23 +174,23 @@ export function ContactSection() {
                   }}
                   className="rounded-full border border-[var(--border)] px-4 py-2 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
                 >
-                  Send another inquiry
+                  {t.sendAnother}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <label className="block text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                    Project Type
+                    {t.projectType}
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    {PROJECT_TYPES.map((type) => (
+                    {t.types.map((type, idx) => (
                       <button
                         type="button"
                         key={type}
-                        onClick={() => setSelectedType(type)}
+                        onClick={() => setSelectedIdx(idx)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
-                          selectedType === type
+                          selectedIdx === idx
                             ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                             : "border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
                         }`}
@@ -210,7 +207,7 @@ export function ContactSection() {
                       htmlFor="contact-name"
                       className="block text-xs font-medium text-[var(--fg-muted)]"
                     >
-                      Your Name
+                      {t.yourName}
                     </label>
                     <input
                       id="contact-name"
@@ -227,7 +224,7 @@ export function ContactSection() {
                       htmlFor="contact-email"
                       className="block text-xs font-medium text-[var(--fg-muted)]"
                     >
-                      Email Address
+                      {t.emailAddress}
                     </label>
                     <input
                       id="contact-email"
@@ -246,7 +243,7 @@ export function ContactSection() {
                     htmlFor="contact-message"
                     className="block text-xs font-medium text-[var(--fg-muted)]"
                   >
-                    Project Details
+                    {t.projectDetails}
                   </label>
                   <textarea
                     id="contact-message"
@@ -254,7 +251,7 @@ export function ContactSection() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your goals, timeline, or links..."
+                    placeholder={t.placeholderDetails}
                     className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--fg-subtle)] focus:border-[var(--accent)] focus:outline-none resize-none"
                   />
                 </div>
@@ -270,7 +267,7 @@ export function ContactSection() {
                     className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-transform hover:scale-[1.02] disabled:opacity-60 cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>{submitting ? "Sending..." : "Send Inquiry"}</span>
+                    <span>{submitting ? t.sending : t.sendInquiry}</span>
                   </button>
                 </Magnetic>
               </form>

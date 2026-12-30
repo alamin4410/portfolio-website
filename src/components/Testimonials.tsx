@@ -4,8 +4,13 @@ import React from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { uiCopy } from "@/data/translations";
+import { useTheme } from "./ThemeProvider";
 
 export function Testimonials() {
+  const { lang } = useTheme();
+  const t = uiCopy[lang].testimonials;
+
   return (
     <section className="py-12 border-t border-[var(--border)]">
       <motion.div
@@ -17,40 +22,40 @@ export function Testimonials() {
       >
         <div className="space-y-1">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-            Social Proof
+            {t.eyebrow}
           </p>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
-            What Clients Say
+            {t.heading}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {portfolioData.testimonials.map((t) => (
+          {t.items.map((item, idx) => (
             <figure
-              key={t.author}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 space-y-5"
+              key={item.author}
+              className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-xs space-y-5"
             >
               <blockquote className="space-y-3">
                 <div className="flex items-center justify-between">
                   <Quote className="w-5 h-5 text-[var(--accent)] opacity-75" aria-hidden="true" />
                   <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-mono text-[var(--fg-muted)]">
-                    {t.projectTag}
+                    {item.projectTag}
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-[var(--fg)]">
-                  &ldquo;{t.quote}&rdquo;
+                  &ldquo;{item.quote}&rdquo;
                 </p>
               </blockquote>
 
               <figcaption className="flex items-center justify-between pt-3 border-t border-[var(--border)]">
                 <div>
-                  <div className="text-sm font-semibold text-[var(--fg)]">{t.author}</div>
+                  <div className="text-sm font-semibold text-[var(--fg)]">{item.author}</div>
                   <div className="text-xs text-[var(--fg-muted)]">
-                    {t.role}, {t.company}
+                    {item.role}, {item.company}
                   </div>
                 </div>
                 <a
-                  href={t.linkedinUrl}
+                  href={portfolioData.testimonials[idx]?.linkedinUrl || "https://www.linkedin.com/in/alaminru611/"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-mono text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
