@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { ensureSchema, getDb, listProjects } from "@/lib/db";
+import { createProject, listProjects } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
+import type { ProjectItem } from "@/data/portfolio";
 
 export async function GET() {
   try {
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const title = String(body.title || "").trim();
     const tagline = String(body.tagline || "").trim();
-    const category = String(body.category || "Web Apps").trim();
+    const category = String(body.category || "Web Apps").trim() as ProjectItem["category"];
 
     if (!title || !tagline) {
       return NextResponse.json(
@@ -35,31 +36,23 @@ export async function POST(req: Request) {
         .toLowerCase()
         .replace(/[^a-z0-9-]+/g, "-") || `project-${Date.now()}`;
 
-    await ensureSchema();
-    const db = getDb();
-
-    await db.execute({
-      sql: `INSERT INTO projects (id, title, tagline, category, year, metric, problem, solution, impact, highlights_json, stack_json, live_url, github_url, featured)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        id,
-        title,
-        tagline,
-        category,
-        String(body.year || new Date().getFullYear()),
-        String(body.metric || "Production"),
-        String(body.problem || ""),
-        String(body.solution || ""),
-        String(body.impact || ""),
-        JSON.stringify(Array.isArray(body.highlights) ? body.highlights : []),
-        JSON.stringify(Array.isArray(body.stack) ? body.stack : []),
-        String(body.liveUrl || "https://example.com"),
-        String(body.githubUrl || "https://github.com/alamin4410"),
-        body.featured ? 1 : 0,
-      ],
+    const projects = await createProject({
+      id,
+      title,
+      tagline,
+      category,
+      year: String(body.year || new Date().getFullYear()),
+      metric: String(body.metric || "Production"),
+      problem: String(body.problem || ""),
+      solution: String(body.solution || ""),
+      impact: String(body.impact || ""),
+      highlights: Array.isArray(body.highlights) ? body.highlights.map(String) : [],
+      stack: Array.isArray(body.stack) ? body.stack.map(String) : [],
+      liveUrl: String(body.liveUrl || "https://example.com"),
+      githubUrl: String(body.githubUrl || "https://github.com/alamin4410"),
+      featured: Boolean(body.featured),
     });
 
-    const projects = await listProjects();
     return NextResponse.json({ ok: true, id, projects }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to create project" }, { status: 500 });

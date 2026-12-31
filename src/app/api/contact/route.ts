@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { ensureSchema, getDb } from "@/lib/db";
+import { createInquiry, listInquiries } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
 
 export async function GET() {
@@ -9,12 +9,8 @@ export async function GET() {
   }
 
   try {
-    await ensureSchema();
-    const db = getDb();
-    const res = await db.execute(
-      "SELECT id, project_type, name, email, message, status, created_at FROM inquiries ORDER BY created_at DESC"
-    );
-    return NextResponse.json({ inquiries: res.rows });
+    const inquiries = await listInquiries();
+    return NextResponse.json({ inquiries });
   } catch {
     return NextResponse.json({ error: "Failed to load inquiries" }, { status: 500 });
   }
@@ -35,17 +31,9 @@ export async function POST(req: Request) {
       );
     }
 
-    await ensureSchema();
-    const db = getDb();
     const id = crypto.randomUUID();
+    await createInquiry({ id, projectType, name, email, message });
 
-    await db.execute({
-      sql: `INSERT INTO inquiries (id, project_type, name, email, message, status)
-            VALUES (?, ?, ?, ?, ?, 'new')`,
-      args: [id, projectType, name, email, message],
-    });
-
-    // Optional instant Telegram notification if configured in .env
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
     if (botToken && chatId) {

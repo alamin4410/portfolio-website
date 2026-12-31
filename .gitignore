@@ -34,9 +34,11 @@ yarn-error.log*
 .env*
 !.env.example
 
-# local sqlite database
+# local sqlite database & cloudflare build artifacts
 *.db
 *.db-journal
+/.open-next
+/.wrangler
 
 # vercel
 .vercel

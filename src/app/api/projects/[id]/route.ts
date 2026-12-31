@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ensureSchema, getDb, listProjects } from "@/lib/db";
+import { deleteProject } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/auth";
 
 export async function DELETE(
@@ -12,10 +12,7 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
-    await ensureSchema();
-    const db = getDb();
-    await db.execute({ sql: "DELETE FROM projects WHERE id = ?", args: [id] });
-    const projects = await listProjects();
+    const projects = await deleteProject(id);
     return NextResponse.json({ ok: true, projects });
   } catch {
     return NextResponse.json({ error: "Failed to delete project" }, { status: 500 });
