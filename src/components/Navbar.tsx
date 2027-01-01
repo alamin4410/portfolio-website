@@ -60,6 +60,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-xs font-extrabold text-white shadow-xs">
             {navbarConfig.brandInitials}
           </span>
+          <span className="h-4 w-px bg-[var(--border-strong)]" aria-hidden="true" />
           <span className="text-sm font-bold">{navbarConfig.brandName}</span>
         </button>
 

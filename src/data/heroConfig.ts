@@ -1,4 +1,4 @@
-export type HeroMetricIcon = "code" | "users" | "star";
+export type HeroFeatureIcon = "cog" | "bot" | "globe";
 
 export interface NavLinkConfig {
   id: string;
@@ -7,10 +7,9 @@ export interface NavLinkConfig {
   href: string;
 }
 
-export interface HeroMetricCardConfig {
+export interface HeroFeatureCardConfig {
   id: string;
-  icon: HeroMetricIcon;
-  value: string;
+  icon: HeroFeatureIcon;
   labelEn: string;
   labelBn: string;
   href: string;
@@ -27,7 +26,6 @@ export const navbarConfig = {
     { id: "about", labelEn: "About", labelBn: "পরিচিতি", href: "#about" },
     { id: "projects", labelEn: "Projects", labelBn: "প্রজেক্ট", href: "#projects" },
     { id: "skills", labelEn: "Skills", labelBn: "দক্ষতা", href: "#skills" },
-    { id: "experience", labelEn: "Experience", labelBn: "অভিজ্ঞতা", href: "#experience" },
     { id: "contact", labelEn: "Contact", labelBn: "যোগাযোগ", href: "#contact" },
   ] as NavLinkConfig[],
   hireButton: {
@@ -39,70 +37,64 @@ export const navbarConfig = {
 
 /**
  * Editable Hero Banner Configuration
- * Every visible element in the Hero section (badge, headline, subtitle,
- * buttons, portrait image, floating metric cards, and background visuals)
- * can be customized directly from this object.
+ * Every visible element in the Hero section matches the source banner
+ * and can be customized directly from this object.
  */
 export const heroConfig = {
   badge: {
-    labelEn: "Available for Freelance",
-    labelBn: "ফ্রিল্যান্স কাজের জন্য উপলব্ধ",
+    labelEn: "AI AUTOMATION · AI AGENTS · WEB SOLUTIONS",
+    labelBn: "এআই অটোমেশন · এআই এজেন্ট · ওয়েব সলিউশনস",
     dotColor: "#10b981",
-    href: "#contact",
+    href: "#automation",
   },
   headline: {
-    line1En: "Crafting",
-    line2En: "High-Converting",
-    line3En: "Web Products.",
-    line1Bn: "তৈরি করছি",
-    line2Bn: "হাই-কনভার্টিং",
-    line3Bn: "ওয়েব প্রোডাক্ট।",
+    line1En: "Building Smarter",
+    line2En: "Workflows with AI.",
+    line1Bn: "তৈরি করছি স্মার্টার",
+    line2Bn: "এআই ওয়ার্কফ্লো ও ওয়েব।",
   },
   subtitle: {
-    en: "Turning complex ideas into fast, accessible web apps — combining clean engineering with thoughtful motion.",
-    bn: "জটিল আইডিয়াকে দ্রুত, রেসপন্সিভ ও হাই-কনভার্টিং ওয়েব অ্যাপ ও এআই অটোমেশনে রূপান্তর করি।",
+    en: "Focused on practical AI automation, helpful AI agents, and accessible web solutions.",
+    bn: "প্র্যাকটিক্যাল এআই অটোমেশন, কার্যকর এআই এজেন্ট এবং সহজলভ্য ওয়েব সলিউশন তৈরিতে নিবেদিত।",
   },
   primaryCta: {
-    labelEn: "Hire Me / Start a Project",
-    labelBn: "হায়ার করুন / প্রজেক্ট শুরু করুন",
-    href: "#contact",
+    labelEn: "Explore My Projects",
+    labelBn: "আমার প্রজেক্ট দেখুন",
+    href: "#projects",
   },
   secondaryCta: {
-    labelEn: "Explore My Work",
-    labelBn: "আমার কাজ দেখুন",
-    href: "#projects",
+    labelEn: "Contact Me",
+    labelBn: "যোগাযোগ করুন",
+    href: "#contact",
   },
   portrait: {
     src: "/images/al-amin-portrait.png",
-    alt: "Al-Amin — Full-Stack Developer & AI Automation Engineer",
+    alt: "Al-Amin — AI Automation & Web Solutions",
     href: "#contact",
   },
-  metricCards: [
+  featureCards: [
     {
-      id: "projects-shipped",
-      icon: "code",
-      value: "25+",
-      labelEn: "Projects Shipped",
-      labelBn: "সম্পন্ন প্রজেক্ট",
+      id: "workflow-automation",
+      icon: "cog",
+      labelEn: "Workflow Automation",
+      labelBn: "ওয়ার্কফ্লো অটোমেশন",
+      href: "#automation",
+    },
+    {
+      id: "ai-agents",
+      icon: "bot",
+      labelEn: "AI Agents",
+      labelBn: "এআই এজেন্টস",
+      href: "#automation",
+    },
+    {
+      id: "web-solutions",
+      icon: "globe",
+      labelEn: "Web Solutions",
+      labelBn: "ওয়েব সলিউশনস",
       href: "#projects",
     },
-    {
-      id: "client-satisfaction",
-      icon: "users",
-      value: "100%",
-      labelEn: "Client Satisfaction",
-      labelBn: "ক্লায়েন্ট সন্তুষ্টি",
-      href: "#contact",
-    },
-    {
-      id: "years-experience",
-      icon: "star",
-      value: "4+",
-      labelEn: "Years Experience",
-      labelBn: "বছরের অভিজ্ঞতা",
-      href: "#experience",
-    },
-  ] as HeroMetricCardConfig[],
+  ] as HeroFeatureCardConfig[],
   visuals: {
     showWaves: true,
     showDotGrids: true,
