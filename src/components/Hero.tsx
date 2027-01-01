@@ -13,11 +13,11 @@ import { HeroWebGLCanvas } from "./HeroWebGLCanvas";
 function MetricIcon({ icon }: { icon: HeroMetricIcon }) {
   switch (icon) {
     case "code":
-      return <Code2 className="w-5 h-5 text-[#2563eb]" aria-hidden="true" />;
+      return <Code2 className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />;
     case "users":
-      return <Users className="w-5 h-5 text-[#2563eb]" aria-hidden="true" />;
+      return <Users className="w-4 h-4 text-[#2563eb]" aria-hidden="true" />;
     case "star":
-      return <Star className="w-5 h-5 text-[#2563eb] fill-[#2563eb]" aria-hidden="true" />;
+      return <Star className="w-4 h-4 text-[#2563eb] fill-[#2563eb]" aria-hidden="true" />;
   }
 }
 
@@ -209,16 +209,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Layered Blue Circles + Real Portrait + 3 Clickable Metric Cards */}
-        <div className="hero-stagger lg:col-span-6 relative flex flex-col items-center justify-end lg:min-h-[450px]">
-          <div className="relative w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[470px] flex items-end justify-center lg:pr-20">
+        {/* Right Column: Layered Blue Circles + Real Portrait + Non-overlapping 3 Metric Cards */}
+        <div className="hero-stagger lg:col-span-6 relative flex flex-col lg:flex-row items-center lg:items-end justify-end lg:gap-4 lg:min-h-[440px]">
+          <div className="relative flex-1 w-full max-w-[340px] sm:max-w-[360px] lg:max-w-none flex items-end justify-center">
             {/* Layered Blue Circles behind Portrait */}
             {heroConfig.visuals.showPortraitCircles && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 lg:left-[44%] h-[290px] w-[290px] sm:h-[340px] sm:w-[340px] rounded-full bg-gradient-to-tr from-[#93c5fd]/45 to-[#bfdbfe]/25 flex items-center justify-center"
+                className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 h-[270px] w-[270px] sm:h-[310px] sm:w-[310px] rounded-full bg-gradient-to-tr from-[#93c5fd]/45 to-[#bfdbfe]/25 flex items-center justify-center"
               >
-                <div className="h-[220px] w-[220px] sm:h-[265px] sm:w-[265px] rounded-full bg-gradient-to-br from-[#3b82f6]/65 to-[#2563eb]/50" />
+                <div className="h-[205px] w-[205px] sm:h-[240px] sm:w-[240px] rounded-full bg-gradient-to-br from-[#3b82f6]/65 to-[#2563eb]/50" />
               </div>
             )}
 
@@ -235,38 +235,38 @@ export function Hero() {
               <img
                 src={heroConfig.portrait.src}
                 alt={heroConfig.portrait.alt}
-                className="max-h-[360px] sm:max-h-[420px] lg:max-h-[440px] w-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)]"
+                className="max-h-[350px] sm:max-h-[400px] lg:max-h-[425px] w-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)]"
               />
             </a>
+          </div>
 
-            {/* Desktop: 3 Clickable Floating White Metric Cards with Blue Icons */}
-            <div className="hidden lg:flex flex-col gap-3 absolute right-0 top-1/2 -translate-y-1/2 z-20">
-              {heroConfig.metricCards.map((card) => (
-                <a
-                  key={card.id}
-                  href={card.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToTarget(card.href);
-                  }}
-                  className={`group flex flex-col items-center text-center min-w-[132px] rounded-2xl border px-4 py-3.5 backdrop-blur-md transition-all duration-200 hover:-translate-x-1 hover:border-[#2563eb]/50 ${
-                    isDark
-                      ? "border-slate-700/80 bg-slate-900/90 shadow-lg"
-                      : "border-white bg-white/95 shadow-[0_10px_28px_rgba(37,99,235,0.11)]"
-                  }`}
-                >
-                  <div className="mb-1 transition-transform group-hover:scale-110">
-                    <MetricIcon icon={card.icon} />
-                  </div>
-                  <div className="text-xl font-extrabold tracking-tight text-[var(--fg)]">
-                    {card.value}
-                  </div>
-                  <div className="text-[11px] font-medium text-[var(--fg-muted)] mt-0.5">
-                    {isBn ? card.labelBn : card.labelEn}
-                  </div>
-                </a>
-              ))}
-            </div>
+          {/* Desktop: Compact, Separate Column for 3 Clickable Metric Cards (Zero Portrait Overlap) */}
+          <div className="hidden lg:flex shrink-0 flex-col gap-2.5 self-center z-20 w-[116px] xl:w-[124px]">
+            {heroConfig.metricCards.map((card) => (
+              <a
+                key={card.id}
+                href={card.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget(card.href);
+                }}
+                className={`group flex flex-col items-center text-center rounded-xl border px-2.5 py-2.5 backdrop-blur-md transition-all duration-200 hover:-translate-x-0.5 hover:border-[#2563eb]/50 ${
+                  isDark
+                    ? "border-slate-700/80 bg-slate-900/90 shadow-lg"
+                    : "border-white bg-white/95 shadow-[0_8px_24px_rgba(37,99,235,0.10)]"
+                }`}
+              >
+                <div className="mb-1 transition-transform group-hover:scale-110">
+                  <MetricIcon icon={card.icon} />
+                </div>
+                <div className="text-lg font-extrabold tracking-tight leading-none text-[var(--fg)]">
+                  {card.value}
+                </div>
+                <div className="text-[10px] font-medium text-[var(--fg-muted)] mt-1 leading-tight">
+                  {isBn ? card.labelBn : card.labelEn}
+                </div>
+              </a>
+            ))}
           </div>
 
           {/* Mobile & Tablet: Clickable Metric Cards Grid */}
