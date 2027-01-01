@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Command, Languages, Menu, Moon, Palette, Sun, X } from "lucide-react";
+import { ArrowRight, Command, Languages, Menu, Moon, Palette, Sun, X } from "lucide-react";
 import { ACCENT_OPTIONS, useTheme } from "./ThemeProvider";
-import { portfolioData } from "@/data/portfolio";
+import { navbarConfig } from "@/data/heroConfig";
 import { uiCopy } from "@/data/translations";
 
 export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
@@ -14,16 +14,15 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = uiCopy[lang].nav;
-  const navItems = [
-    { id: "about", label: t.about },
-    { id: "projects", label: t.projects },
-    { id: "experience", label: t.experience },
-    { id: "contact", label: t.contact },
-  ];
+  const navItems = navbarConfig.links.map((item) => ({
+    id: item.id,
+    label: lang === "bn" ? item.labelBn : item.labelEn,
+    href: item.href,
+  }));
 
   useEffect(() => {
-    const sections = ["about", "projects", "experience", "contact"]
-      .map((id) => document.getElementById(id))
+    const sections = navbarConfig.links
+      .map((item) => document.getElementById(item.id))
       .filter(Boolean) as HTMLElement[];
 
     if (sections.length === 0) return;
@@ -52,40 +51,40 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
     <header className="sticky top-3 sm:top-4 z-40 mx-auto max-w-5xl px-3 sm:px-6">
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm"
+        className="flex items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/92 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm"
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--fg)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--fg)] hover:text-[var(--accent)] transition-colors cursor-pointer"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-xs font-bold text-[var(--accent)]">
-            {portfolioData.profile.name.slice(0, 2).toUpperCase()}
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-xs font-extrabold text-white shadow-xs">
+            {navbarConfig.brandInitials}
           </span>
-          <span className="text-xs sm:text-sm font-semibold">{portfolioData.profile.name}</span>
+          <span className="text-sm font-bold">{navbarConfig.brandName}</span>
         </button>
 
-        {/* Tablet & Desktop Inline Links */}
-        <ul className="hidden md:flex items-center gap-1">
+        {/* Tablet & Desktop Inline Links with active blue underline */}
+        <ul className="hidden md:flex items-center gap-1 lg:gap-2">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <button
                   onClick={() => scrollTo(item.id)}
-                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                  className={`relative px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[var(--fg)]"
+                      ? "text-[#2563eb]"
                       : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
+                  {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-pill"
+                      layoutId="nav-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)] -z-10"
+                      className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-[#2563eb]"
                     />
                   )}
-                  {item.label}
                 </button>
               </li>
             );
@@ -158,6 +157,22 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
               <Moon className="w-3.5 h-3.5" aria-hidden="true" />
             )}
           </button>
+
+          <a
+            href={navbarConfig.hireButton.href}
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo(navbarConfig.hireButton.href.replace("#", ""));
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-transform hover:scale-[1.03]"
+          >
+            <span>
+              {lang === "bn"
+                ? navbarConfig.hireButton.labelBn
+                : navbarConfig.hireButton.labelEn}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
 
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}

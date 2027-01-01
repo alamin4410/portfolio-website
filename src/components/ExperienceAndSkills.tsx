@@ -109,7 +109,7 @@ export function ExperienceAndSkills() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 space-y-6">
+        <div id="skills" className="lg:col-span-5 space-y-6 scroll-mt-24">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
               {t.capEyebrow}
