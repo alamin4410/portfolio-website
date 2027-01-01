@@ -69,6 +69,8 @@ export const portfolioData = {
       "Clients hire me when they want one reliable person who sweats the micro-interactions, cares about Core Web Vitals, and communicates clearly from kickoff to launch.",
     ],
     email: "alamin.asdi4410@gmail.com",
+    // Set to "/images/profile-portrait.png" after placing your cutout/portrait photo in public/images/
+    portraitUrl: "",
     githubUsername: "alamin4410",
     whatsappUrl: "https://wa.me/8801613295859",
     whatsappDisplay: "+8801613295859",
