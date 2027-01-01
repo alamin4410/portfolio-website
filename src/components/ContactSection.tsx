@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "motion/react";
+import React, { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import {
   Check,
   Copy,
@@ -16,9 +18,32 @@ import { useTheme } from "./ThemeProvider";
 import { SocialBar } from "./SocialBar";
 import { Magnetic } from "./Magnetic";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function ContactSection() {
   const { lang } = useTheme();
   const t = uiCopy[lang].contact;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.from(".gsap-contact-col", {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 84%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
 
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [name, setName] = useState("");
@@ -73,15 +98,13 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 border-t border-[var(--border)]">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.16 }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-10"
-      >
-        <div className="lg:col-span-5 space-y-6">
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="py-14 sm:py-20 border-t border-[var(--border)]"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="gsap-contact-col lg:col-span-5 space-y-6">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
               {t.eyebrow}
@@ -274,7 +297,7 @@ export function ContactSection() {
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

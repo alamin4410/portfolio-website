@@ -1,25 +1,48 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "motion/react";
+import React, { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ChevronDown } from "lucide-react";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function ExperienceAndSkills() {
   const { lang } = useTheme();
   const t = uiCopy[lang].experience;
   const [openIndex, setOpenIndex] = useState<number>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.from(".gsap-exp-item", {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
 
   return (
-    <section id="experience" className="py-14 sm:py-20 border-t border-[var(--border)]">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.16 }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-10"
-      >
+    <section
+      ref={sectionRef}
+      id="experience"
+      className="py-14 sm:py-20 border-t border-[var(--border)]"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
@@ -36,7 +59,7 @@ export function ExperienceAndSkills() {
               return (
                 <div
                   key={`${exp.company}-${exp.period}`}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs overflow-hidden transition-colors hover:border-[var(--border-strong)]"
+                  className="gsap-exp-item rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs overflow-hidden transition-colors hover:border-[var(--border-strong)]"
                 >
                   <button
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
@@ -100,7 +123,7 @@ export function ExperienceAndSkills() {
             {t.skills.map((group) => (
               <div
                 key={group.category}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs space-y-2.5"
+                className="gsap-exp-item rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs space-y-2.5"
               >
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
                   {group.category}
@@ -119,7 +142,7 @@ export function ExperienceAndSkills() {
             ))}
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

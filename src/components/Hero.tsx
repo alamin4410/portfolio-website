@@ -1,19 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "motion/react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ArrowRight, Check, Copy, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
 import { Magnetic } from "./Magnetic";
 import { SocialBar } from "./SocialBar";
+import { HeroWebGLCanvas } from "./HeroWebGLCanvas";
 
 export function Hero() {
   const { lang } = useTheme();
   const t = uiCopy[lang].hero;
   const [bioMode, setBioMode] = useState<"short" | "detailed">("short");
   const [copied, setCopied] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.from(".hero-stagger", {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    },
+    { scope: heroRef }
+  );
 
   const copyEmail = async () => {
     try {
@@ -26,14 +45,14 @@ export function Hero() {
   };
 
   return (
-    <section id="about" className="pt-8 pb-10 sm:pt-14 sm:pb-16 lg:pt-22 lg:pb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.18, ease: "easeOut" }}
-        className="space-y-5 sm:space-y-6 lg:space-y-7"
-      >
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-[var(--fg-muted)] shadow-xs">
+    <section
+      ref={heroRef}
+      id="about"
+      className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16 lg:pt-22 lg:pb-20"
+    >
+      <HeroWebGLCanvas />
+      <div className="relative z-10 space-y-5 sm:space-y-6 lg:space-y-7">
+        <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 backdrop-blur-xs px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-[var(--fg-muted)] shadow-xs">
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -41,7 +60,7 @@ export function Hero() {
           <span className="truncate">{t.availability}</span>
         </div>
 
-        <div className="space-y-3">
+        <div className="hero-stagger space-y-3">
           <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[var(--accent)]">
             {t.nameRole}
           </p>
@@ -154,7 +173,7 @@ export function Hero() {
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { CursorSpotlight } from "@/components/CursorSpotlight";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ProjectGrid } from "@/components/ProjectGrid";
+import { AutomationSandbox } from "@/components/AutomationSandbox";
 import { ProjectDrawer } from "@/components/ProjectDrawer";
 import { GitHubPulse } from "@/components/GitHubPulse";
 import { ExperienceAndSkills } from "@/components/ExperienceAndSkills";
@@ -27,6 +28,7 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
       <main className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
         <Hero />
         <ProjectGrid projects={projects} onSelectProject={setSelectedProject} />
+        <AutomationSandbox />
         <GitHubPulse />
         <ExperienceAndSkills />
         <Testimonials />

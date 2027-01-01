@@ -1,11 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, FolderGit2, Layers } from "lucide-react";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
 import { bnProjectOverrides, uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIES: ProjectCategory[] = [
   "All",
@@ -24,6 +29,28 @@ export function ProjectGrid({
   const { lang } = useTheme();
   const t = uiCopy[lang].projects;
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.from(".gsap-project-card", {
+        y: 30,
+        opacity: 0,
+        scale: 0.98,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [activeCategory], revertOnUpdate: true }
+  );
 
   const localizedProjects = projects.map((p) => {
     if (lang === "bn" && bnProjectOverrides[p.id]) {
@@ -38,14 +65,12 @@ export function ProjectGrid({
       : localizedProjects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-14 sm:py-20 border-t border-[var(--border)]">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 0.18 }}
-        className="space-y-8"
-      >
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="py-14 sm:py-20 border-t border-[var(--border)]"
+    >
+      <div className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
@@ -91,14 +116,10 @@ export function ProjectGrid({
 
         <div className="group/list grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredProjects.map((project) => (
-            <motion.article
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.15 }}
               onClick={() => onSelectProject(project)}
-              className="group relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-xs transition-all duration-300 cursor-pointer hover:border-[var(--accent)]/60 hover:shadow-md md:group-hover/list:opacity-55 md:hover:!opacity-100"
+              className="gsap-project-card group relative flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-[var(--accent)]/60 hover:shadow-md md:group-hover/list:opacity-55 md:hover:!opacity-100"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
@@ -183,10 +204,10 @@ export function ProjectGrid({
                   </a>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
