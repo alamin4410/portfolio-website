@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { motion } from "motion/react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Check, Copy, Sparkles, UserRound } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
@@ -13,11 +12,10 @@ import { SocialBar } from "./SocialBar";
 import { HeroWebGLCanvas } from "./HeroWebGLCanvas";
 
 export function Hero() {
-  const { lang } = useTheme();
+  const { lang, theme } = useTheme();
   const t = uiCopy[lang].hero;
-  const [bioMode, setBioMode] = useState<"short" | "detailed">("short");
-  const [copied, setCopied] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
+  const isDark = theme === "dark";
 
   useGSAP(
     () => {
@@ -34,182 +32,184 @@ export function Hero() {
     { scope: heroRef }
   );
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(portfolioData.profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard permission ignored
-    }
-  };
-
   return (
     <section
       ref={heroRef}
       id="about"
-      className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16 lg:pt-22 lg:pb-20"
+      className={`relative mt-4 sm:mt-6 overflow-hidden rounded-[2rem] border border-[var(--border)] px-5 pt-8 pb-6 sm:px-10 sm:pt-12 sm:pb-0 lg:px-12 lg:pt-14 ${
+        isDark
+          ? "bg-gradient-to-br from-[#0f172a] via-[#111c36] to-[#132042]"
+          : "bg-gradient-to-br from-[#f6f9ff] via-[#eef4ff] to-[#e4edff]"
+      } shadow-xs`}
     >
       <HeroWebGLCanvas />
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Column: Headline, Bio, CTAs & Socials */}
-        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-          <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/90 backdrop-blur-xs px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-[var(--fg-muted)] shadow-xs">
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        {/* Left Column: Clean Bold Gradient Headline, Subtitle, Dual Pill CTAs */}
+        <div className="lg:col-span-6 space-y-5 sm:space-y-6 lg:pb-14">
+          <h1
+            className="hero-stagger tracking-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            <span className="block text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.08] text-[var(--fg)]">
+              {lang === "bn" ? t.headlineEcho : "Crafting"}
             </span>
-            <span className="truncate">{t.availability}</span>
-          </div>
+            <span className="block mt-0.5 text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.08] bg-gradient-to-r from-[#2563eb] via-[#2563eb] to-[#4f46e5] bg-clip-text text-transparent">
+              {lang === "bn"
+                ? t.headlineSolid
+                : "High-Converting Web Products."}
+            </span>
+          </h1>
 
-          <div className="hero-stagger space-y-3">
-            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[var(--accent)]">
-              {t.nameRole}
-            </p>
-            <h1
-              className="tracking-tight text-[var(--fg)] max-w-3xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              <span className="block echo-outline text-5xl sm:text-6xl lg:text-[64px] font-extrabold leading-[1.02] tracking-tight">
-                {t.headlineEcho}
-              </span>
-              <span className="block mt-1 text-3xl sm:text-5xl lg:text-[48px] font-bold leading-[1.08] tracking-tight">
-                {t.headlineSolid}
-              </span>
-            </h1>
-          </div>
+          <p className="hero-stagger max-w-lg text-sm sm:text-base leading-relaxed text-[var(--fg-muted)]">
+            {t.shortBio}
+          </p>
 
-          <div className="hero-stagger max-w-xl space-y-2.5 sm:space-y-3">
-            <div className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] p-0.5 text-xs">
-              <button
-                onClick={() => setBioMode("short")}
-                className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
-                  bioMode === "short"
-                    ? "bg-[var(--bg-elevated)] text-[var(--fg)] shadow-xs"
-                    : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
-                }`}
-              >
-                {t.shortBioBtn}
-              </button>
-              <button
-                onClick={() => setBioMode("detailed")}
-                className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
-                  bioMode === "detailed"
-                    ? "bg-[var(--bg-elevated)] text-[var(--fg)] shadow-xs"
-                    : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
-                }`}
-              >
-                {t.fullStoryBtn}
-              </button>
-            </div>
-
-            {bioMode === "short" ? (
-              <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--fg-muted)]">
-                {t.shortBio}
-              </p>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.15 }}
-                className="space-y-2 text-sm sm:text-base leading-relaxed text-[var(--fg-muted)]"
-              >
-                {t.detailedBio.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </motion.div>
-            )}
-          </div>
-
-          {/* Mobile: clean full-width stacked CTAs; Tablet & Desktop: inline */}
-          <div className="hero-stagger flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+          {/* Dual Pill CTAs matching Modern Tech Minimal */}
+          <div className="hero-stagger flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
             <Magnetic className="w-full sm:w-auto">
               <a
                 href="#contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 sm:py-2.5 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(37,99,235,0.28)] transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
               >
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
                 <span>{t.hireMe}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </Magnetic>
 
             <Magnetic className="w-full sm:w-auto">
-              <button
-                onClick={copyEmail}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer shadow-xs"
+              <a
+                href="#projects"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-colors shadow-xs ${
+                  isDark
+                    ? "border-slate-700 bg-slate-900/70 text-slate-100 hover:border-blue-400"
+                    : "border-slate-200 bg-white/95 text-slate-800 hover:border-blue-400 hover:text-blue-700"
+                }`}
               >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
-                    <span>{t.copiedEmail}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span className="truncate">{portfolioData.profile.email}</span>
-                  </>
-                )}
-              </button>
+                <span>
+                  {lang === "bn" ? "আমার কাজ দেখুন" : "Explore My Work"}
+                </span>
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </a>
             </Magnetic>
           </div>
 
-          {/* Dedicated Responsive Social Bar */}
+          {/* Social Links Bar */}
           <div className="hero-stagger pt-1">
             <SocialBar showLabels />
           </div>
         </div>
 
-        {/* Right Column: Studio Portrait Slot + Floating Metrics */}
-        <div className="hero-stagger lg:col-span-5 relative flex flex-col items-center lg:items-end">
-          <div className="relative w-full max-w-[340px] sm:max-w-[360px] lg:mr-10">
-            {/* Soft Studio Aura */}
-            <div
+        {/* Right Column: Frameless Organic Blob + Portrait + 3 Floating Metric Cards */}
+        <div className="hero-stagger lg:col-span-6 relative flex flex-col items-center justify-end lg:min-h-[430px]">
+          <div className="relative w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[430px] flex items-end justify-center">
+            {/* Layered Organic Periwinkle/Blue Blob behind Portrait */}
+            <svg
               aria-hidden="true"
-              className="absolute -inset-4 rounded-[2.25rem] bg-gradient-to-tr from-[var(--accent)]/18 via-sky-400/10 to-transparent blur-2xl"
-            />
+              viewBox="0 0 420 420"
+              className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[340px] sm:w-[390px] lg:w-[410px] h-auto"
+            >
+              <defs>
+                <linearGradient id="heroBlobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#6366f1" stopOpacity="0.32" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#heroBlobGrad)"
+                d="M337.5,274.5Q304,349,224,361.5Q144,374,89,317Q34,260,55,179.5Q76,99,153.5,67Q231,35,301,85.5Q371,136,337.5,274.5Z"
+              />
+              <path
+                fill="#3b82f6"
+                fillOpacity="0.14"
+                d="M312,262Q282,324,212,333Q142,342,102,286Q62,230,84,166Q106,102,171,82Q236,62,289,111Q342,160,312,262Z"
+              />
+            </svg>
 
-            {/* Portrait Frame (auto-switches to photo when portraitUrl is set) */}
-            <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--bg-elevated)]/85 backdrop-blur-sm shadow-sm flex flex-col items-center justify-center">
+            {/* Frameless Portrait Cutout or Matching Studio Bust Silhouette */}
+            <div className="relative z-10 flex items-end justify-center w-full pt-4">
               {portfolioData.profile.portraitUrl ? (
                 <img
                   src={portfolioData.profile.portraitUrl}
                   alt={portfolioData.profile.name}
-                  className="h-full w-full object-cover object-top"
+                  className="max-h-[380px] sm:max-h-[410px] w-auto object-contain drop-shadow-[0_18px_32px_rgba(15,23,42,0.18)]"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center text-center px-6 py-8 space-y-4">
-                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)] shadow-inner">
-                    <UserRound className="h-11 w-11 stroke-[1.6]" aria-hidden="true" />
-                    <span className="absolute -bottom-1 -right-1 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] px-2 py-0.5 text-[10px] font-mono font-semibold text-[var(--fg)] shadow-xs">
-                      AL
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[var(--fg)]">
-                      {portfolioData.profile.name}
-                    </p>
-                    <p className="text-xs font-mono text-[var(--fg-muted)]">
-                      {lang === "bn"
-                        ? "প্রোফাইল ফটো স্লট (প্রস্তুত)"
-                        : "Studio Portrait Ready"}
-                    </p>
-                  </div>
-                </div>
+                <svg
+                  role="img"
+                  aria-label={`${portfolioData.profile.name} portrait silhouette`}
+                  viewBox="0 0 320 360"
+                  className="w-[260px] sm:w-[300px] lg:w-[315px] h-auto drop-shadow-[0_16px_28px_rgba(30,58,138,0.18)]"
+                >
+                  <defs>
+                    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#1e3a8a" />
+                      <stop offset="100%" stopColor="#172554" />
+                    </linearGradient>
+                    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#ffffff" />
+                      <stop offset="100%" stopColor="#dbeafe" />
+                    </linearGradient>
+                  </defs>
+                  {/* Suit Shoulders & Torso */}
+                  <path
+                    d="M42,360 C46,272 88,236 160,236 C232,236 274,272 278,360 Z"
+                    fill="url(#suitGrad)"
+                  />
+                  {/* Crisp White Shirt V-Collar */}
+                  <polygon points="124,236 196,236 160,332" fill="url(#shirtGrad)" />
+                  {/* Suit Lapels */}
+                  <polygon points="124,236 146,326 105,288" fill="#1e40af" opacity="0.85" />
+                  <polygon points="196,236 174,326 215,288" fill="#1e40af" opacity="0.85" />
+                  {/* Neck & Head Silhouette */}
+                  <rect x="142" y="196" width="36" height="46" rx="16" fill="#cbd5e1" />
+                  <ellipse cx="160" cy="144" rx="48" ry="58" fill="#e2e8f0" />
+                  {/* Hairline */}
+                  <path
+                    d="M112,134 C112,88 208,84 208,134 C198,110 176,104 156,106 C134,108 120,118 112,134 Z"
+                    fill="#1e293b"
+                  />
+                  {/* Subtle Glasses Frame */}
+                  <rect
+                    x="126"
+                    y="134"
+                    width="28"
+                    height="18"
+                    rx="6"
+                    fill="none"
+                    stroke="#334155"
+                    strokeWidth="2.8"
+                  />
+                  <rect
+                    x="166"
+                    y="134"
+                    width="28"
+                    height="18"
+                    rx="6"
+                    fill="none"
+                    stroke="#334155"
+                    strokeWidth="2.8"
+                  />
+                  <line x1="154" y1="142" x2="166" y2="142" stroke="#334155" strokeWidth="2.6" />
+                </svg>
               )}
             </div>
 
-            {/* Desktop Floating Metric Cards (like Modern Tech Minimal) */}
-            <div className="hidden lg:flex flex-col gap-3 absolute -right-10 top-1/2 -translate-y-1/2 z-20">
+            {/* Desktop Floating Metric Cards on Right Edge (exact match to screenshot) */}
+            <div className="hidden lg:flex flex-col gap-3 absolute -right-2 xl:-right-4 top-1/2 -translate-y-1/2 z-20">
               {t.metrics.slice(0, 3).map((m) => (
                 <div
                   key={m.label}
-                  className="min-w-[148px] rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/95 backdrop-blur-md px-4 py-3 shadow-sm transition-transform hover:-translate-x-1"
+                  className={`min-w-[146px] rounded-2xl border px-4 py-3 backdrop-blur-md transition-transform hover:-translate-x-1 ${
+                    isDark
+                      ? "border-slate-700/80 bg-slate-900/85 shadow-lg"
+                      : "border-white/90 bg-white/90 shadow-[0_10px_28px_rgba(37,99,235,0.1)]"
+                  }`}
                 >
-                  <div className="text-xl font-bold tracking-tight text-[var(--fg)]">
+                  <div className="text-xl font-extrabold tracking-tight text-[var(--fg)]">
                     {m.value}
                   </div>
-                  <div className="text-[11px] text-[var(--fg-muted)] mt-0.5">
+                  <div className="text-[11px] font-medium text-[var(--fg-muted)] mt-0.5">
                     {m.label}
                   </div>
                 </div>
@@ -218,11 +218,15 @@ export function Hero() {
           </div>
 
           {/* Mobile & Tablet Metrics Grid */}
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full pt-5 lg:hidden">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full pt-4 pb-2 lg:hidden">
             {t.metrics.map((m) => (
               <div
                 key={m.label}
-                className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-xs"
+                className={`rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-xs ${
+                  isDark
+                    ? "border-slate-700/80 bg-slate-900/80"
+                    : "border-white/90 bg-white/90"
+                }`}
               >
                 <div className="text-lg sm:text-2xl font-bold tracking-tight text-[var(--fg)]">
                   {m.value}
