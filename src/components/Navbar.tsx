@@ -12,6 +12,14 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const [activeSection, setActiveSection] = useState("about");
   const [showPalette, setShowPalette] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const t = uiCopy[lang].nav;
   const navItems = navbarConfig.links.map((item) => ({
@@ -48,10 +56,16 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   };
 
   return (
-    <header className="sticky top-3 sm:top-4 z-40 mx-auto max-w-5xl px-3 sm:px-6">
+    <header
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+        scrolled
+          ? "border-b border-[var(--border)] bg-[var(--bg-elevated)]/90 backdrop-blur-md shadow-xs"
+          : "bg-transparent"
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]/92 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm"
+        className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4"
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

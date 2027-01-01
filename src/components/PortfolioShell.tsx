@@ -25,15 +25,17 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
       <CursorSpotlight />
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
-      <main className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+      <main className="relative z-10">
         <Hero />
-        <ProjectGrid projects={projects} onSelectProject={setSelectedProject} />
-        <AutomationSandbox />
-        <GitHubPulse />
-        <ExperienceAndSkills />
-        <Testimonials />
-        <ContactSection />
-        <TelemetryFooter onOpenCommand={() => setCommandOpen(true)} />
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+          <ProjectGrid projects={projects} onSelectProject={setSelectedProject} />
+          <AutomationSandbox />
+          <GitHubPulse />
+          <ExperienceAndSkills />
+          <Testimonials />
+          <ContactSection />
+          <TelemetryFooter onOpenCommand={() => setCommandOpen(true)} />
+        </div>
       </main>
 
       <ProjectDrawer

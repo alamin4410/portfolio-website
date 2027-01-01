@@ -56,11 +56,11 @@ export function Hero() {
     <section
       ref={heroRef}
       id="about"
-      className={`relative mt-4 sm:mt-6 overflow-hidden rounded-[2rem] border border-[var(--border)] px-5 pt-8 pb-0 sm:px-10 sm:pt-10 lg:px-12 lg:pt-12 ${
+      className={`relative -mt-[68px] sm:-mt-[76px] pt-[84px] sm:pt-[96px] lg:pt-[104px] pb-0 overflow-hidden border-b border-[var(--border)] ${
         isDark
           ? "bg-gradient-to-br from-[#0f172a] via-[#111c36] to-[#132042]"
-          : "bg-gradient-to-br from-[#f8fbff] via-[#f1f6ff] to-[#e4eeff]"
-      } shadow-xs`}
+          : "bg-gradient-to-br from-[#f8fbff] via-[#f0f6ff] to-[#e2edff]"
+      }`}
     >
       {/* Optional 3D WebGL Node Constellation Backdrop */}
       {heroConfig.visuals.showWebGL && <HeroWebGLCanvas />}
@@ -121,9 +121,9 @@ export function Hero() {
         </>
       )}
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-end">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-end">
         {/* Left Column: Mint Badge, 2-Line Headline, Accent Bar, Subtitle, Dual CTAs */}
-        <div className="lg:col-span-6 space-y-5 sm:space-y-6 pb-4 lg:pb-14 self-center">
+        <div className="lg:col-span-6 space-y-5 sm:space-y-6 pb-4 lg:pb-16 self-center">
           <a
             href={heroConfig.badge.href}
             onClick={(e) => {
@@ -149,10 +149,10 @@ export function Hero() {
               className="tracking-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              <span className="block text-4xl sm:text-5xl lg:text-[50px] font-extrabold leading-[1.08] text-[var(--fg)]">
+              <span className="block text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.06] text-[var(--fg)]">
                 {isBn ? heroConfig.headline.line1Bn : heroConfig.headline.line1En}
               </span>
-              <span className="block mt-0.5 text-4xl sm:text-5xl lg:text-[50px] font-extrabold leading-[1.08] bg-gradient-to-r from-[#2563eb] via-[#2563eb] to-[#4f46e5] bg-clip-text text-transparent">
+              <span className="block mt-0.5 text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.06] lg:whitespace-nowrap bg-gradient-to-r from-[#2563eb] via-[#2563eb] to-[#4f46e5] bg-clip-text text-transparent">
                 {isBn ? heroConfig.headline.line2Bn : heroConfig.headline.line2En}
               </span>
             </h1>
@@ -233,7 +233,7 @@ export function Hero() {
               <img
                 src={heroConfig.portrait.src}
                 alt={heroConfig.portrait.alt}
-                className="block max-h-[350px] sm:max-h-[400px] lg:max-h-[425px] w-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)]"
+                className="block max-h-[360px] sm:max-h-[420px] lg:max-h-[475px] xl:max-h-[515px] w-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)]"
               />
             </a>
           </div>
