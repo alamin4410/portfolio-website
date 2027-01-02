@@ -67,26 +67,30 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
       >
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-2.5 text-sm font-bold tracking-tight text-[var(--fg)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          className="flex items-center gap-2.5 text-base font-bold tracking-tight text-[var(--fg)] hover:opacity-85 transition-opacity cursor-pointer"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-xs font-extrabold text-white shadow-xs">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1b3b2b] text-xs font-bold text-white shadow-xs">
             {navbarConfig.brandInitials}
           </span>
-          <span className="h-4 w-px bg-[var(--border-strong)]" aria-hidden="true" />
-          <span className="text-sm font-bold">{navbarConfig.brandName}</span>
+          <span
+            className="text-lg font-bold"
+            style={{ fontFamily: "var(--font-editorial-serif)" }}
+          >
+            {navbarConfig.brandName}
+          </span>
         </button>
 
-        {/* Tablet & Desktop Inline Links with active blue underline */}
-        <ul className="hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Tablet & Desktop Inline Links with terracotta active underline */}
+        <ul className="hidden md:flex items-center gap-2 lg:gap-4">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <button
                   onClick={() => scrollTo(item.id)}
-                  className={`relative px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`relative px-2.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[#2563eb]"
+                      ? "text-[#b85635] font-semibold"
                       : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
@@ -95,7 +99,7 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
                     <motion.span
                       layoutId="nav-active-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-[#2563eb]"
+                      className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-[#b85635]"
                     />
                   )}
                 </button>
@@ -104,11 +108,11 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
           })}
         </ul>
 
-        <div className="flex items-center gap-2 relative">
+        <div className="flex items-center gap-2.5 relative">
           <button
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[#b85635] hover:border-[#b85635] transition-colors cursor-pointer"
           >
             {theme === "dark" ? (
               <Sun className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,7 +127,7 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
               e.preventDefault();
               scrollTo(navbarConfig.hireButton.href.replace("#", ""));
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-transform hover:scale-[1.03]"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#b85635] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-transform hover:scale-[1.03] hover:bg-[#a3492b]"
           >
             <span>{navbarConfig.hireButton.labelEn}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

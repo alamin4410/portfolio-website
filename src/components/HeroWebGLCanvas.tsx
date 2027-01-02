@@ -47,10 +47,10 @@ export function HeroWebGLCanvas() {
     // 1. Wireframe geodesic core representing modular automation architecture
     const coreGeo = new THREE.IcosahedronGeometry(1.75, 1);
     const coreMat = new THREE.MeshBasicMaterial({
-      color: 0x2563eb,
+      color: 0x7f947c,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.12,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     group.add(coreMesh);
@@ -58,9 +58,9 @@ export function HeroWebGLCanvas() {
     // 2. Inner precision ring
     const ringGeo = new THREE.TorusGeometry(2.35, 0.014, 12, 72);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x4f46e5,
+      color: 0xb85635,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.12,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI / 2.6;
@@ -89,10 +89,10 @@ export function HeroWebGLCanvas() {
     const pointsGeo = new THREE.BufferGeometry();
     pointsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const pointsMat = new THREE.PointsMaterial({
-      color: 0x2563eb,
-      size: isMobile ? 0.075 : 0.065,
+      color: 0xb85635,
+      size: isMobile ? 0.07 : 0.06,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.42,
     });
     const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
     group.add(pointsMesh);
