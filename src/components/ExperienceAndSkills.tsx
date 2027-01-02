@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ChevronDown } from "lucide-react";
+import { Bot, ChevronDown, Code2, Palette, Server } from "lucide-react";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
 
@@ -53,21 +53,27 @@ export function ExperienceAndSkills() {
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="relative pl-6 space-y-4 before:absolute before:left-[7px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-[#2563eb] before:via-[#2563eb]/40 before:to-transparent">
             {t.items.map((exp, idx) => {
-              const isOpen = openIndex === idx;
+              const isOpen = openIndex === idx || idx === 0;
               return (
                 <div
                   key={`${exp.company}-${exp.period}`}
-                  className="gsap-exp-item rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs overflow-hidden transition-colors hover:border-[var(--border-strong)]"
+                  className="gsap-exp-item relative rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs transition-all hover:border-[#2563eb]/45"
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[25px] top-6 h-3.5 w-3.5 rounded-full border-2 border-white shadow-xs ${
+                      idx === 0 ? "bg-[#2563eb] ring-4 ring-[#2563eb]/20" : "bg-slate-400"
+                    }`}
+                  />
                   <button
-                    onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                    onClick={() => setOpenIndex(openIndex === idx ? -1 : idx)}
                     aria-expanded={isOpen}
                     className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
                   >
                     <div>
-                      <div className="text-base font-semibold text-[var(--fg)]">
+                      <div className="text-base font-bold text-[var(--fg)]">
                         {exp.role}
                       </div>
                       <div className="text-xs font-mono text-[var(--fg-muted)] mt-1">
@@ -119,27 +125,42 @@ export function ExperienceAndSkills() {
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {t.skills.map((group) => (
-              <div
-                key={group.category}
-                className="gsap-exp-item rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs space-y-2.5"
-              >
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--fg)]"
-                    >
-                      {skill}
+          <div className="space-y-3.5">
+            {t.skills.map((group, idx) => {
+              const Icon =
+                idx === 0
+                  ? Code2
+                  : idx === 1
+                  ? Server
+                  : idx === 2
+                  ? Bot
+                  : Palette;
+              return (
+                <div
+                  key={group.category}
+                  className="gsap-exp-item rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-xs space-y-2.5 transition-all hover:border-[#2563eb]/40"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
-                  ))}
+                    <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+                      {group.category}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

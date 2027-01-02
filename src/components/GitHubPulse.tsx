@@ -107,7 +107,19 @@ export function GitHubPulse() {
 
               <div className="flex items-center gap-4 text-[11px] font-mono text-[var(--fg-subtle)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{
+                      backgroundColor:
+                        repo.language === "TypeScript"
+                          ? "#3178c6"
+                          : repo.language === "HTML"
+                          ? "#e34c26"
+                          : repo.language === "JavaScript"
+                          ? "#eab308"
+                          : "#2563eb",
+                    }}
+                  />
                   {repo.language}
                 </span>
                 <span className="inline-flex items-center gap-1">

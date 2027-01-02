@@ -344,17 +344,17 @@ export function AutomationSandbox() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex flex-wrap xl:flex-nowrap items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] p-1">
             {BLUEPRINTS.map((bp) => {
               const active = bp.id === blueprint.id;
               return (
                 <button
                   key={bp.id}
                   onClick={() => selectBlueprint(bp.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                      : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                      ? "bg-[var(--bg-elevated)] text-[var(--accent)] shadow-xs border border-[var(--border)]"
+                      : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
                   {isBn ? bp.titleBn : bp.titleEn}
@@ -410,69 +410,91 @@ export function AutomationSandbox() {
             </div>
           </div>
 
-          {/* 4-Node Visual Pipeline */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {/* 4-Node Visual Pipeline with Animated Connector Arrows */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
             {blueprint.nodes.map((node, idx) => {
               const isCurrent = activeStep === idx;
               const isDone = completedSteps.includes(idx);
 
               return (
-                <div
-                  key={node.id}
-                  className={`relative rounded-2xl border p-4 transition-all duration-300 ${
-                    isCurrent
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)]/50 shadow-sm scale-[1.01]"
-                      : isDone
-                      ? "border-emerald-500/50 bg-emerald-500/5"
-                      : "border-[var(--border)] bg-[var(--bg)]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border ${
-                        isCurrent
-                          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
-                          : isDone
-                          ? "border-emerald-500/40 bg-emerald-500 text-white"
-                          : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)]"
-                      }`}
-                    >
-                      {isDone ? (
-                        <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                      ) : (
-                        <NodeIcon icon={node.icon} />
-                      )}
+                <div key={node.id} className="relative flex items-stretch">
+                  <div
+                    className={`w-full relative rounded-2xl border p-4 transition-all duration-300 ${
+                      isCurrent
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)]/60 shadow-sm scale-[1.02]"
+                        : isDone
+                        ? "border-emerald-500/50 bg-emerald-500/5"
+                        : "border-[var(--border)] bg-[var(--bg)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border ${
+                          isCurrent
+                            ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                            : isDone
+                            ? "border-emerald-500/40 bg-emerald-500 text-white"
+                            : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-muted)]"
+                        }`}
+                      >
+                        {isDone ? (
+                          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          <NodeIcon icon={node.icon} />
+                        )}
+                      </div>
+
+                      <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
+                        {isDone
+                          ? `${node.latencyMs}ms`
+                          : isCurrent
+                          ? "running..."
+                          : `0${idx + 1}`}
+                      </span>
                     </div>
 
-                    <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
-                      {isDone
-                        ? `${node.latencyMs}ms`
-                        : isCurrent
-                        ? "running..."
-                        : `0${idx + 1}`}
-                    </span>
+                    <div className="text-sm font-semibold text-[var(--fg)]">
+                      {isBn ? node.labelBn : node.labelEn}
+                    </div>
+                    <div className="text-xs text-[var(--fg-muted)] mt-0.5">
+                      {isBn ? node.subBn : node.subEn}
+                    </div>
                   </div>
 
-                  <div className="text-sm font-semibold text-[var(--fg)]">
-                    {isBn ? node.labelBn : node.labelEn}
-                  </div>
-                  <div className="text-xs text-[var(--fg-muted)] mt-0.5">
-                    {isBn ? node.subBn : node.subEn}
-                  </div>
+                  {/* Animated Connector Arrow between nodes on Desktop */}
+                  {idx < blueprint.nodes.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className={`hidden lg:flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 z-10 h-6 w-6 rounded-full border transition-colors duration-300 ${
+                        isDone
+                          ? "border-emerald-500/50 bg-emerald-500 text-white"
+                          : isCurrent
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white animate-pulse"
+                          : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-subtle)]"
+                      }`}
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
 
-          {/* Live Telemetry Log + Production Guardrails */}
+          {/* Dark-Slate Terminal Telemetry + Production Guardrails */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
-            <div className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-subtle)] p-4 font-mono text-xs space-y-2 min-h-[120px]">
-              <div className="flex items-center justify-between text-[11px] text-[var(--fg-subtle)] pb-1.5 border-b border-[var(--border)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-                  {isBn ? "এক্সিকিউশন টেলিমেট্রি" : "EXECUTION TELEMETRY"}
+            <div className="lg:col-span-8 rounded-2xl border border-slate-800 bg-[#0f172a] p-4 font-mono text-xs text-slate-200 space-y-2 min-h-[132px] shadow-inner">
+              <div className="flex items-center justify-between text-[11px] text-slate-400 pb-2 border-b border-slate-800">
+                <span className="inline-flex items-center gap-2">
+                  <span className="flex gap-1" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-rose-500/80" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                  </span>
+                  <Activity className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+                  <span>{isBn ? "এক্সিকিউশন টেলিমেট্রি" : "EXECUTION TELEMETRY"}</span>
                 </span>
-                <span>
+                <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] text-sky-300">
                   {completedSteps.length > 0
                     ? `${totalLatency}ms total`
                     : isBn
@@ -482,7 +504,7 @@ export function AutomationSandbox() {
               </div>
 
               {completedSteps.length === 0 && activeStep === -1 ? (
-                <p className="text-[var(--fg-muted)] pt-2">
+                <p className="text-slate-400 pt-2">
                   {isBn
                     ? "▶ ওপরে 'লাইভ ডেমো চালান' ক্লিক করলে রিয়েল-টাইম ওয়ার্কফ্লো লগ এখানে দেখা যাবে।"
                     : "▶ Click 'Run Live Demo' above to stream step-by-step workflow telemetry."}
@@ -496,11 +518,11 @@ export function AutomationSandbox() {
                     return (
                       <div
                         key={node.id}
-                        className="flex items-start gap-2 text-[var(--fg)]"
+                        className="flex items-start gap-2 text-slate-200"
                       >
                         <span
                           className={
-                            isDone ? "text-emerald-600" : "text-[var(--accent)]"
+                            isDone ? "text-emerald-400" : "text-sky-400"
                           }
                         >
                           {isDone ? "✓" : "●"}
@@ -516,7 +538,7 @@ export function AutomationSandbox() {
                     );
                   })}
                   {completedSteps.length === blueprint.nodes.length && (
-                    <div className="pt-1 text-emerald-700 font-semibold flex items-center gap-1.5">
+                    <div className="pt-1 text-emerald-400 font-semibold flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>
                         {isBn
