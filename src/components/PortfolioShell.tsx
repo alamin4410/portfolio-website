@@ -5,6 +5,7 @@ import type { ProjectItem } from "@/data/portfolio";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ServicesSection } from "@/components/ServicesSection";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { AutomationSandbox } from "@/components/AutomationSandbox";
 import { ProjectDrawer } from "@/components/ProjectDrawer";
@@ -20,6 +21,22 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
+  const selectedIndex = selectedProject
+    ? projects.findIndex((p) => p.id === selectedProject.id)
+    : -1;
+
+  const handlePrevProject = () => {
+    if (projects.length === 0 || selectedIndex === -1) return;
+    const prevIdx = (selectedIndex - 1 + projects.length) % projects.length;
+    setSelectedProject(projects[prevIdx]);
+  };
+
+  const handleNextProject = () => {
+    if (projects.length === 0 || selectedIndex === -1) return;
+    const nextIdx = (selectedIndex + 1) % projects.length;
+    setSelectedProject(projects[nextIdx]);
+  };
+
   return (
     <div className="relative min-h-screen">
       <CursorSpotlight />
@@ -28,6 +45,7 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
       <main className="relative z-10">
         <Hero />
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+          <ServicesSection />
           <ProjectGrid projects={projects} onSelectProject={setSelectedProject} />
           <AutomationSandbox />
           <GitHubPulse />
@@ -40,6 +58,10 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
 
       <ProjectDrawer
         project={selectedProject}
+        currentIndex={selectedIndex}
+        totalCount={projects.length}
+        onPrev={handlePrevProject}
+        onNext={handleNextProject}
         onClose={() => setSelectedProject(null)}
       />
 

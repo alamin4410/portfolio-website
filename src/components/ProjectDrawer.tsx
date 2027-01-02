@@ -2,16 +2,24 @@
 
 import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, CheckCircle2, FolderGit2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, FolderGit2, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { bnProjectOverrides, uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
 
 export function ProjectDrawer({
   project,
+  currentIndex,
+  totalCount,
+  onPrev,
+  onNext,
   onClose,
 }: {
   project: ProjectItem | null;
+  currentIndex?: number;
+  totalCount?: number;
+  onPrev?: () => void;
+  onNext?: () => void;
   onClose: () => void;
 }) {
   const { lang } = useTheme();
@@ -21,10 +29,12 @@ export function ProjectDrawer({
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft" && onPrev) onPrev();
+      if (e.key === "ArrowRight" && onNext) onNext();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [project, onClose]);
+  }, [project, onClose, onPrev, onNext]);
 
   const localized =
     project && lang === "bn" && bnProjectOverrides[project.id]
@@ -57,23 +67,56 @@ export function ProjectDrawer({
           >
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-[var(--border)]">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--accent)]">
+                  {typeof currentIndex === "number" && typeof totalCount === "number" && totalCount > 1 && (
+                    <>
+                      <span className="tabular-nums font-semibold text-[var(--fg)]">
+                        {currentIndex + 1} of {totalCount}
+                      </span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span>{t.categories[localized.category]}</span>
                   <span>·</span>
-                  <span>{localized.year}</span>
+                  <span className="tabular-nums">{localized.year}</span>
                   <span>·</span>
                   <span>{localized.metric}</span>
                 </div>
-                <h2 className="text-2xl font-bold text-[var(--fg)]">{localized.title}</h2>
+                <h2
+                  className="text-2xl font-bold text-[var(--fg)]"
+                  style={{ fontFamily: "var(--font-editorial-serif)" }}
+                >
+                  {localized.title}
+                </h2>
                 <p className="text-sm text-[var(--fg-muted)]">{localized.tagline}</p>
               </div>
-              <button
-                onClick={onClose}
-                aria-label="Close case study drawer"
-                className="rounded-full border border-[var(--border)] p-2 text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {onPrev && onNext && totalCount && totalCount > 1 && (
+                  <>
+                    <button
+                      onClick={onPrev}
+                      aria-label="Previous project (Left Arrow)"
+                      className="rounded-full border border-[var(--border)] p-2 text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={onNext}
+                      aria-label="Next project (Right Arrow)"
+                      className="rounded-full border border-[var(--border)] p-2 text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+                <button
+                  onClick={onClose}
+                  aria-label="Close case study drawer"
+                  className="rounded-full border border-[var(--border)] p-2 text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="py-6 space-y-6">

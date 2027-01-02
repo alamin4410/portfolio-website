@@ -76,7 +76,10 @@ export function ProjectGrid({
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
               {t.eyebrow}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)]">
+            <h2
+              className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--fg)]"
+              style={{ fontFamily: "var(--font-editorial-serif)" }}
+            >
               {t.heading}
             </h2>
           </div>
@@ -114,128 +117,132 @@ export function ProjectGrid({
           </div>
         </div>
 
-        <div className="group/list grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredProjects.map((project, idx) => (
-            <article
-              key={project.id}
-              onClick={() => onSelectProject(project)}
-              className="gsap-project-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-[#2563eb]/50 hover:shadow-[0_14px_34px_rgba(37,99,235,0.09)] md:group-hover/list:opacity-65 md:hover:!opacity-100"
-            >
-              {/* Visual Bento Preview Header */}
-              <div className="relative h-28 w-full overflow-hidden border-b border-[var(--border)] bg-gradient-to-br from-[#f4f8ff] via-[#ebf2ff] to-[#e0ebff] px-5 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-3 z-10">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/95 border border-white shadow-xs text-[#2563eb]">
-                    {project.category === "AI & Automation" ? (
-                      <Bot className="w-5 h-5" aria-hidden="true" />
-                    ) : project.category === "UI/UX" ? (
-                      <Sparkles className="w-5 h-5" aria-hidden="true" />
-                    ) : (
-                      <LayoutGrid className="w-5 h-5" aria-hidden="true" />
-                    )}
+        <div className="divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
+          {filteredProjects.map((project, idx) => {
+            const isReversed = idx % 2 === 1;
+            return (
+              <article
+                key={project.id}
+                className="gsap-project-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-10 sm:py-12 items-center"
+              >
+                {/* 7-Col Clickable Visual Showcase Frame (Alternating Left/Right) */}
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className={`lg:col-span-7 group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 sm:p-7 text-left shadow-xs transition-all duration-300 hover:border-[var(--accent)]/60 hover:shadow-md cursor-pointer flex flex-col justify-between ${
+                    isReversed ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                        {project.category === "AI & Automation" ? (
+                          <Bot className="w-4 h-4" aria-hidden="true" />
+                        ) : project.category === "UI/UX" ? (
+                          <Sparkles className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+                        )}
+                      </span>
+                      <span className="text-xs font-mono text-[var(--fg-muted)] tabular-nums">
+                        0{idx + 1} · {t.categories[project.category]}
+                      </span>
+                    </div>
+
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-[11px] font-mono font-semibold text-[var(--accent)]">
+                      {project.metric}
+                    </span>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
-                      <span>0{idx + 1}</span>
-                      <span>·</span>
+
+                  <div className="my-auto py-4 space-y-2.5 transition-transform duration-300 group-hover:scale-[1.015]">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/80 p-4 space-y-2">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
+                        {project.category === "AI & Automation"
+                          ? "Architecture · Trigger → LLM → Action"
+                          : project.category === "UI/UX"
+                          ? "System · Tokens · Responsive Craft"
+                          : "Architecture · Edge SSR · Type-Safe API"}
+                      </div>
+                      <p className="text-sm font-medium text-[var(--fg)] leading-relaxed">
+                        {project.solution}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-xs font-mono text-[var(--fg-muted)]">
+                    <span>Click to inspect full case study</span>
+                    <span className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold">
+                      <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Open Gallery</span>
+                    </span>
+                  </div>
+                </button>
+
+                {/* 5-Col Editorial Case Study Copy */}
+                <div
+                  className={`lg:col-span-5 space-y-4 ${
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[var(--fg-subtle)] tabular-nums">
                       <span>{project.year}</span>
                       <span>·</span>
                       <span>{t.categories[project.category]}</span>
                     </div>
-                    <div className="text-xs font-semibold text-slate-700 mt-0.5">
-                      {project.category === "AI & Automation"
-                        ? "Trigger → LLM → Action"
-                        : project.category === "UI/UX"
-                        ? "Tokens · Motion · A11y"
-                        : "Edge SSR · Type-Safe API"}
-                    </div>
+                    <h3
+                      onClick={() => onSelectProject(project)}
+                      className="text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--fg)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                      style={{ fontFamily: "var(--font-editorial-serif)" }}
+                    >
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
+                      {project.tagline}
+                    </p>
                   </div>
-                </div>
 
-                <span className="z-10 shrink-0 rounded-full bg-white/95 border border-blue-200/70 px-3 py-1 text-[11px] font-mono font-semibold text-[#2563eb] shadow-xs">
-                  {project.metric}
-                </span>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[var(--fg-muted)] list-disc list-inside">
+                    {project.highlights.slice(0, 3).map((hl) => (
+                      <li key={hl}>{hl}</li>
+                    ))}
+                  </ul>
 
-                {/* Decorative Mini UI Wireframe Dots */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 rounded-full bg-[#2563eb]/10 blur-xl"
-                />
-              </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm text-[var(--fg-muted)] leading-relaxed">
-                    {project.tagline}
+                  <p className="text-xs font-mono text-[var(--fg-subtle)]">
+                    Built with {project.stack.join(", ")}
                   </p>
 
-                  <div className="rounded-2xl bg-[var(--bg-subtle)]/65 p-3.5 text-xs space-y-1.5 border border-[var(--border)]">
-                    <div className="line-clamp-2">
-                      <span className="font-semibold text-[var(--fg)]">{t.problemLabel} </span>
-                      <span className="text-[var(--fg-muted)]">{project.problem}</span>
-                    </div>
-                    <div className="line-clamp-2">
-                      <span className="font-semibold text-[var(--accent)]">{t.impactLabel} </span>
-                      <span className="text-[var(--fg-muted)]">{project.impact}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-mono text-[var(--fg-muted)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.stack.length > 3 && (
-                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-mono text-[var(--fg-subtle)]">
-                        +{project.stack.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  <div
-                    className="flex items-center gap-3 text-xs font-medium"
-                    onClick={(e) => e.stopPropagation()}
-                  >
+                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold">
                     <button
                       onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline cursor-pointer"
                     >
                       <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{t.caseStudy}</span>
                     </button>
                     <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub repository`}
-                      className="inline-flex items-center gap-1 text-[var(--fg-muted)] hover:text-[var(--fg)]"
-                    >
-                      <FolderGit2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                    <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} live demo`}
-                      className="inline-flex items-center gap-0.5 text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                      className="inline-flex items-center gap-1 text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
                     >
                       <span>{t.live}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                    >
+                      <FolderGit2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Source</span>
+                    </a>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
