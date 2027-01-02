@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { ProjectItem } from "@/data/portfolio";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
+import { ScrollExperience } from "@/components/ScrollExperience";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -39,6 +40,7 @@ export function PortfolioShell({ projects }: { projects: ProjectItem[] }) {
 
   return (
     <div className="relative min-h-screen">
+      <ScrollExperience />
       <CursorSpotlight />
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 

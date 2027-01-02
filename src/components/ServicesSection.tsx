@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,9 +121,7 @@ export function ServicesSection() {
                   href={service.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    document
-                      .getElementById(service.href.slice(1))
-                      ?.scrollIntoView({ behavior: "smooth" });
+                    scrollToSection(service.href);
                   }}
                   className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[var(--accent)] hover:underline"
                 >

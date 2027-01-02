@@ -8,6 +8,7 @@ import { heroConfig, type HeroFeatureIcon } from "@/data/heroConfig";
 import { useTheme } from "./ThemeProvider";
 import { Magnetic } from "./Magnetic";
 import { HeroWebGLCanvas } from "./HeroWebGLCanvas";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 function FeatureIcon({ icon }: { icon: HeroFeatureIcon }) {
   switch (icon) {
@@ -21,14 +22,7 @@ function FeatureIcon({ icon }: { icon: HeroFeatureIcon }) {
 }
 
 function scrollToTarget(href: string) {
-  if (!href.startsWith("#")) {
-    window.location.href = href;
-    return;
-  }
-  const el = document.getElementById(href.slice(1));
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
+  scrollToSection(href);
 }
 
 export function Hero() {

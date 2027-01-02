@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { navbarConfig } from "@/data/heroConfig";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () => void }) {
   void _onOpenCommand;
@@ -50,7 +51,7 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(id);
   };
 
   return (
@@ -66,7 +67,7 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
         className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4"
       >
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollToSection("top")}
           className="flex items-center gap-2.5 text-base font-bold tracking-tight text-[var(--fg)] hover:opacity-85 transition-opacity cursor-pointer"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1b3b2b] text-xs font-bold text-white shadow-xs">

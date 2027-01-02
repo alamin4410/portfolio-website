@@ -6,6 +6,7 @@ import { portfolioData } from "@/data/portfolio";
 import { navbarConfig } from "@/data/heroConfig";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () => void }) {
   void _onOpenCommand;
@@ -62,7 +63,7 @@ export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenComma
               href={link.href}
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById(link.id)?.scrollIntoView({ behavior: "smooth" });
+                scrollToSection(link.id);
               }}
               className="hover:text-[var(--accent)] transition-colors"
             >
@@ -73,7 +74,7 @@ export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenComma
             href="#automation"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById("automation")?.scrollIntoView({ behavior: "smooth" });
+              scrollToSection("automation");
             }}
             className="hover:text-[var(--accent)] transition-colors"
           >
@@ -82,7 +83,7 @@ export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenComma
         </nav>
 
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollToSection("top")}
           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
         >
           <span>{lang === "bn" ? "উপরে ফিরুন" : "Back to Top"}</span>
