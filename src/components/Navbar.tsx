@@ -174,6 +174,17 @@ export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () =
                 );
               })}
             </ul>
+            <a
+              href={navbarConfig.hireButton.href}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo(navbarConfig.hireButton.href.replace("#", ""));
+              }}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#b85635] px-4 py-2.5 text-xs font-semibold text-white shadow-xs"
+            >
+              <span>{navbarConfig.hireButton.labelEn}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

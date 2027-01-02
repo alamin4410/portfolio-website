@@ -168,20 +168,20 @@ export const portfolioData = {
     {
       id: "ai-portfolio-engine",
       title: "Al-Amin Studio — 3D WebGL & AI Automation Hub",
-      tagline: "Interactive AI workflow sandbox, Three.js WebGL hero, GSAP ScrollTrigger & bilingual D1 platform",
+      tagline: "Interactive AI workflow sandbox, Three.js WebGL hero, GSAP ScrollTrigger & D1-backed platform",
       category: "AI & Automation",
       year: "2027",
       metric: "3D WebGL + Edge AI",
       problem:
-        "Standard static developer portfolios fail to demonstrate real-time AI workflow engineering, bilingual UX, and interactive motion craft.",
+        "Standard static developer portfolios fail to demonstrate real-time AI workflow engineering, smooth section transitions, and interactive motion craft.",
       solution:
-        "Built a Next.js 16 + Cloudflare Workers portfolio featuring a Three.js 3D node constellation, GSAP ScrollTrigger choreography, and a live AI Automation Sandbox.",
+        "Built a Next.js 16 + Cloudflare Workers portfolio featuring a Three.js 3D node constellation, GSAP ScrollTrigger choreography, Focus Blur Dissolve transitions, and a live AI Automation Sandbox.",
       impact:
-        "Showcases interactive workflow execution telemetry, EN/BN switching, and D1-backed client inquiry capture at 60fps.",
+        "Showcases interactive workflow execution telemetry, Editorial Botanical UX, and D1-backed client inquiry capture at 60fps.",
       highlights: [
         "Interactive Live AI Workflow Sandbox with real-time telemetry",
-        "Three.js WebGL backdrop + GSAP ScrollTrigger + Lenis sync",
-        "Full English & Bengali bilingual switcher with D1 persistence",
+        "Three.js WebGL backdrop + GSAP ScrollTrigger + Focus Blur Dissolve",
+        "Editorial Botanical UI with D1 persistence & AI Assistant",
       ],
       stack: ["Next.js 16", "TypeScript", "Three.js", "GSAP", "Cloudflare D1"],
       liveUrl: "https://portfolio-website.livebd.workers.dev",

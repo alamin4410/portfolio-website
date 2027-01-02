@@ -185,15 +185,17 @@ export function ProjectDrawer({
             </div>
 
             <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
-              <a
-                href={localized.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
-              >
-                <span>{t.viewLive}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              {localized.liveUrl && localized.liveUrl !== localized.githubUrl && (
+                <a
+                  href={localized.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
+                >
+                  <span>{t.viewLive}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
               <a
                 href={localized.githubUrl}
                 target="_blank"

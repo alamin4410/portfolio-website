@@ -121,10 +121,10 @@ export function ContactSection() {
             <div className="text-xs font-mono uppercase tracking-wider text-[var(--fg-subtle)]">
               {t.directEmail}
             </div>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <a
                 href={`mailto:${portfolioData.profile.email}`}
-                className="text-base font-semibold text-[var(--fg)] hover:text-[var(--accent)] transition-colors truncate"
+                className="text-sm sm:text-base font-semibold text-[var(--fg)] hover:text-[var(--accent)] transition-colors break-all"
               >
                 {portfolioData.profile.email}
               </a>
@@ -211,6 +211,7 @@ export function ContactSection() {
                       <button
                         type="button"
                         key={type}
+                        aria-pressed={selectedIdx === idx}
                         onClick={() => setSelectedIdx(idx)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                           selectedIdx === idx

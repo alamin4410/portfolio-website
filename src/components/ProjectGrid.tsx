@@ -132,7 +132,7 @@ export function ProjectGrid({
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className={`lg:col-span-7 group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 sm:p-7 text-left shadow-xs transition-all duration-300 hover:border-[var(--accent)]/60 hover:shadow-md cursor-pointer flex flex-col justify-between ${
+                  className={`lg:col-span-7 group relative min-h-[240px] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 sm:p-7 text-left shadow-xs transition-all duration-300 hover:border-[var(--accent)]/60 hover:shadow-md cursor-pointer flex flex-col justify-between gap-4 ${
                     isReversed ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
@@ -223,15 +223,17 @@ export function ProjectGrid({
                       <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{t.caseStudy}</span>
                     </button>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-                    >
-                      <span>{t.live}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
+                    {project.liveUrl && project.liveUrl !== project.githubUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--fg)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+                      >
+                        <span>{t.live}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target="_blank"

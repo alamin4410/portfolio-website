@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bot, Send, Sparkles, X } from "lucide-react";
 import { uiCopy } from "@/data/translations";
@@ -19,6 +19,21 @@ export function AiAssistant() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [pastHero, setPastHero] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > 180);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages.length, loading, open]);
 
   const displayMessages: ChatMessage[] = [
     { role: "assistant", text: t.greeting },
@@ -61,7 +76,11 @@ export function AiAssistant() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+    <div
+      className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 transition-opacity duration-200 ${
+        !open && !pastHero ? "lg:opacity-100 opacity-0 pointer-events-none lg:pointer-events-auto" : "opacity-100"
+      }`}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -122,6 +141,7 @@ export function AiAssistant() {
                   {t.thinking}
                 </div>
               )}
+              <div ref={messagesEndRef} />
             </div>
 
             <div className="px-3 pb-2 flex flex-wrap gap-1.5">

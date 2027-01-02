@@ -41,7 +41,7 @@ export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenComma
     <footer className="border-t border-[var(--border)] pt-10 pb-20 sm:py-10 text-xs text-[var(--fg-subtle)] space-y-6">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-xs font-extrabold text-white shadow-xs">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1b3b2b] text-xs font-bold text-white shadow-xs">
             {navbarConfig.brandInitials}
           </span>
           <div>
