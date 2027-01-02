@@ -2,15 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Command, Languages, Menu, Moon, Palette, Sun, X } from "lucide-react";
-import { ACCENT_OPTIONS, useTheme } from "./ThemeProvider";
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 import { navbarConfig } from "@/data/heroConfig";
-import { uiCopy } from "@/data/translations";
 
-export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
-  const { theme, toggleTheme, accent, setAccent, lang, toggleLang } = useTheme();
+export function Navbar({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () => void }) {
+  void _onOpenCommand;
+  const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState("about");
-  const [showPalette, setShowPalette] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -21,10 +20,9 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const t = uiCopy[lang].nav;
   const navItems = navbarConfig.links.map((item) => ({
     id: item.id,
-    label: lang === "bn" ? item.labelBn : item.labelEn,
+    label: item.labelEn,
     href: item.href,
   }));
 
@@ -106,61 +104,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           })}
         </ul>
 
-        <div className="flex items-center gap-1.5 relative">
-          <button
-            onClick={toggleLang}
-            aria-label={lang === "en" ? "Switch to Bengali" : "Switch to English"}
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            <Languages className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>{t.langLabel}</span>
-          </button>
-
-          {/* Cmd+K & Accent Picker: shown directly on Tablet/Desktop, tucked inside menu on Mobile */}
-          <button
-            onClick={onOpenCommand}
-            aria-label="Open Command Palette (Ctrl+K or Cmd+K)"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-mono text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            <Command className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>K</span>
-          </button>
-
-          <div className="relative hidden sm:block">
-            <button
-              onClick={() => setShowPalette((v) => !v)}
-              aria-label="Customize accent color"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-            >
-              <Palette className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-
-            {showPalette && (
-              <div
-                className="absolute right-0 mt-2 flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-2 shadow-lg"
-                role="menu"
-                aria-label="Accent color choices"
-              >
-                {ACCENT_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => {
-                      setAccent(opt.id);
-                      setShowPalette(false);
-                    }}
-                    aria-label={`Select ${opt.label} accent`}
-                    className={`h-5 w-5 rounded-full transition-transform cursor-pointer ${
-                      accent === opt.id
-                        ? "scale-115 ring-2 ring-[var(--fg)] ring-offset-2 ring-offset-[var(--bg-elevated)]"
-                        : "hover:scale-110"
-                    }`}
-                    style={{ backgroundColor: opt.swatch }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-
+        <div className="flex items-center gap-2 relative">
           <button
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -181,11 +125,7 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
             }}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-transform hover:scale-[1.03]"
           >
-            <span>
-              {lang === "bn"
-                ? navbarConfig.hireButton.labelBn
-                : navbarConfig.hireButton.labelEn}
-            </span>
+            <span>{navbarConfig.hireButton.labelEn}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
@@ -229,34 +169,6 @@ export function Navbar({ onOpenCommand }: { onOpenCommand: () => void }) {
                 );
               })}
             </ul>
-
-            <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-              <div className="flex items-center gap-2">
-                {ACCENT_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => setAccent(opt.id)}
-                    aria-label={`Select ${opt.label} accent`}
-                    className={`h-5 w-5 rounded-full cursor-pointer ${
-                      accent === opt.id
-                        ? "ring-2 ring-[var(--fg)] ring-offset-2 ring-offset-[var(--bg-elevated)]"
-                        : ""
-                    }`}
-                    style={{ backgroundColor: opt.swatch }}
-                  />
-                ))}
-              </div>
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCommand();
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1 text-[11px] font-mono text-[var(--fg-muted)] cursor-pointer"
-              >
-                <Command className="w-3 h-3" />
-                <span>Quick Menu</span>
-              </button>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

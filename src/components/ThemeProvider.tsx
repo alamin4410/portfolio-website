@@ -29,12 +29,12 @@ export const ACCENT_OPTIONS: { id: AccentColor; label: string; swatch: string }[
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [accent, setAccentState] = useState<AccentColor>("teal");
-  const [lang, setLangState] = useState<Lang>("en");
+  const lang: Lang = "en";
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("portfolio-theme") as ThemeMode | null;
-    const savedAccent = localStorage.getItem("portfolio-accent") as AccentColor | null;
-    const savedLang = localStorage.getItem("portfolio-lang") as Lang | null;
+    document.documentElement.lang = "en";
+    localStorage.setItem("portfolio-lang", "en");
 
     const raf = requestAnimationFrame(() => {
       if (savedTheme === "light" || savedTheme === "dark") {
@@ -42,16 +42,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
       } else {
         document.documentElement.classList.remove("dark");
-      }
-
-      if (savedAccent && ["teal", "indigo", "amber", "rose"].includes(savedAccent)) {
-        setAccentState(savedAccent);
-        document.documentElement.setAttribute("data-accent", savedAccent);
-      }
-
-      if (savedLang === "en" || savedLang === "bn") {
-        setLangState(savedLang);
-        document.documentElement.lang = savedLang;
       }
     });
 
@@ -74,14 +64,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute("data-accent", nextAccent);
   };
 
-  const setLang = (nextLang: Lang) => {
-    setLangState(nextLang);
-    localStorage.setItem("portfolio-lang", nextLang);
-    document.documentElement.lang = nextLang;
+  const setLang = () => {
+    document.documentElement.lang = "en";
   };
 
   const toggleLang = () => {
-    setLang(lang === "en" ? "bn" : "en");
+    document.documentElement.lang = "en";
   };
 
   return (
