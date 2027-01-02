@@ -62,7 +62,7 @@ export function ProjectDrawer({
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 34 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
             className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-xl overflow-y-auto border-l border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 pb-6 border-b border-[var(--border)]">

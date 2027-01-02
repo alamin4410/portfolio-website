@@ -102,19 +102,17 @@ html.dark[data-accent="rose"] {
 
 @keyframes focusBlurIn {
   0% {
-    opacity: 0.3;
-    filter: blur(10px);
-    transform: scale(0.992);
+    opacity: 0.72;
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
     filter: blur(0px);
-    transform: scale(1);
   }
 }
 
 .focus-blur-in {
-  animation: focusBlurIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: focusBlurIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .echo-outline {
@@ -141,19 +139,17 @@ html.dark[data-accent="rose"] {
 
 @keyframes focusBlurIn {
   0% {
-    opacity: 0.3;
-    filter: blur(10px);
-    transform: scale(0.992);
+    opacity: 0.72;
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
     filter: blur(0px);
-    transform: scale(1);
   }
 }
 
 .focus-blur-in {
-  animation: focusBlurIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: focusBlurIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .echo-outline {

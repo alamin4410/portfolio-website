@@ -16,9 +16,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.14,
+      lerp: 0.32,
       smoothWheel: true,
-      wheelMultiplier: 1.05,
+      wheelMultiplier: 1.15,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

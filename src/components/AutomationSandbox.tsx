@@ -309,7 +309,7 @@ export function AutomationSandbox() {
       timerRef.current = setTimeout(() => {
         setCompletedSteps((prev) => [...prev, idx]);
         stepThrough(idx + 1);
-      }, 520);
+      }, 180);
     };
 
     stepThrough(0);

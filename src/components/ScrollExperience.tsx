@@ -16,18 +16,8 @@ const CHAPTERS = [
 export function ScrollExperience() {
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState("about");
-  const [curtainVisible, setCurtainVisible] = useState(true);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const timer = window.setTimeout(
-      () => setCurtainVisible(false),
-      prefersReduced ? 50 : 650
-    );
-
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight =
@@ -57,7 +47,6 @@ export function ScrollExperience() {
     sections.forEach((s) => observer.observe(s));
 
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
@@ -65,22 +54,6 @@ export function ScrollExperience() {
 
   return (
     <>
-      {/* Editorial Page-Opening Curtain Wipe */}
-      {curtainVisible && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-[#1b3b2b] text-[#f6f2eb] animate-[editorialCurtain_0.65s_cubic-bezier(0.77,0,0.175,1)_forwards]"
-        >
-          <div className="flex items-center gap-3 text-lg font-bold tracking-tight">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#b85635] text-xs font-extrabold text-white">
-              AL
-            </span>
-            <span style={{ fontFamily: "var(--font-editorial-serif)" }}>
-              Al-Amin
-            </span>
-          </div>
-        </div>
-      )}
 
       {/* Top Scroll Progress Rail */}
       <div
