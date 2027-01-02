@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { navbarConfig } from "@/data/heroConfig";
 import { uiCopy } from "@/data/translations";
 import { useTheme } from "./ThemeProvider";
 
-export function TelemetryFooter({ onOpenCommand }: { onOpenCommand: () => void }) {
+export function TelemetryFooter({ onOpenCommand: _onOpenCommand }: { onOpenCommand?: () => void }) {
+  void _onOpenCommand;
   const { lang } = useTheme();
   const t = uiCopy[lang].footer;
   const [timeStr, setTimeStr] = useState<string>("");
@@ -103,18 +103,6 @@ export function TelemetryFooter({ onOpenCommand }: { onOpenCommand: () => void }
         </div>
 
         <div className="flex items-center gap-4">
-          <Link href="/admin" className="hover:text-[var(--accent)] transition-colors">
-            {t.admin}
-          </Link>
-          <button
-            onClick={onOpenCommand}
-            className="hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            {t.press}{" "}
-            <kbd className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px]">
-              Ctrl+K
-            </kbd>
-          </button>
           <span>
             © {year} {portfolioData.profile.name}
           </span>
