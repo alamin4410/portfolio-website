@@ -45,6 +45,7 @@ export interface FallbackRepo {
   name: string;
   description: string;
   language: string;
+  topics?: string[];
   stars: number;
   forks: number;
   url: string;
@@ -309,6 +310,7 @@ export const portfolioData = {
       description:
         "3D WebGL & AI Automation portfolio built with Next.js 16, Three.js, GSAP, and Cloudflare D1.",
       language: "TypeScript",
+      topics: ["Next.js 16", "React 19", "Three.js", "GSAP", "Cloudflare D1"],
       stars: 0,
       forks: 0,
       url: "https://github.com/alamin4410/portfolio-website",
@@ -318,6 +320,7 @@ export const portfolioData = {
       description:
         "Full-stack Bangladeshi Organic Food E-Commerce & 100% Admin-Controlled CMS Platform on Cloudflare Workers & D1.",
       language: "TypeScript",
+      topics: ["React", "TypeScript", "Tailwind CSS", "Workers", "D1 SQL"],
       stars: 0,
       forks: 0,
       url: "https://github.com/alamin4410/shuddho-bazar",
@@ -327,6 +330,7 @@ export const portfolioData = {
       description:
         "Responsive 5-page website for Local Coffee Shop & Bakery with Cloudflare Workers + D1 backend, customer reviews, and admin dashboard.",
       language: "JavaScript",
+      topics: ["JavaScript", "HTML5", "CSS3", "Workers", "D1 Admin"],
       stars: 0,
       forks: 0,
       url: "https://github.com/alamin4410/local-coffee-shop",
@@ -336,6 +340,7 @@ export const portfolioData = {
       description:
         "Enterprise-grade organic e-commerce storefront powered by Cloudflare Workers and Workers KV.",
       language: "HTML",
+      topics: ["Cloudflare Workers", "Workers KV", "HTML5", "Tailwind CSS"],
       stars: 0,
       forks: 0,
       url: "https://github.com/alamin4410/Bangladesh-Organic-Store",
@@ -344,6 +349,7 @@ export const portfolioData = {
       name: "My-Page-Bot-Policy",
       description: "Automation & messaging compliance policy documentation.",
       language: "HTML",
+      topics: ["HTML5", "Automation Policy", "Docs"],
       stars: 0,
       forks: 0,
       url: "https://github.com/alamin4410/My-Page-Bot-Policy",

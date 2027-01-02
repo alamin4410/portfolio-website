@@ -10,12 +10,17 @@ interface GitHubApiRepo {
   name: string;
   description: string | null;
   language: string | null;
+  topics?: string[];
   stargazers_count: number;
   forks_count: number;
   html_url: string;
   homepage: string | null;
   updated_at: string;
 }
+
+const FALLBACK_TOPIC_MAP = new Map(
+  portfolioData.fallbackRepos.map((r) => [r.name, r.topics || []])
+);
 
 interface RepoRow extends FallbackRepo {
   homepage?: string | null;
@@ -60,6 +65,10 @@ export function GitHubPulse() {
               name: r.name,
               description: r.description || "Open-source engineering repository.",
               language: r.language || "TypeScript",
+              topics:
+                r.topics && r.topics.length > 0
+                  ? r.topics.slice(0, 5)
+                  : FALLBACK_TOPIC_MAP.get(r.name) || [r.language || "TypeScript"],
               stars: r.stargazers_count,
               forks: r.forks_count,
               url: r.html_url,
@@ -190,9 +199,23 @@ export function GitHubPulse() {
                   </a>
                 </div>
 
-                <p className="lg:col-span-5 text-xs sm:text-sm text-[var(--fg-muted)] truncate">
-                  {repo.description}
-                </p>
+                <div className="lg:col-span-5 space-y-1.5 min-w-0">
+                  <p className="text-xs sm:text-sm text-[var(--fg-muted)] truncate">
+                    {repo.description}
+                  </p>
+                  {repo.topics && repo.topics.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {repo.topics.slice(0, 5).map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-mono text-[var(--fg-muted)]"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 text-xs font-mono text-[var(--fg-subtle)] tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
