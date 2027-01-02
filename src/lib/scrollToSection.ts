@@ -1,65 +1,85 @@
-import gsap from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollToPlugin);
-}
-
 /**
- * Smoothly glides the viewport to a target section ID with header offset,
- * updates URL hash cleanly, and triggers a subtle arrival aura highlight.
+ * #8 Focus Blur Dissolve section-switching transition:
+ * Softly blurs and dissolves the viewport, switches cleanly to the target
+ * section (with header offset), and locks back into razor-sharp focus.
  */
+let isSwitching = false;
+
 export function scrollToSection(hrefOrId: string) {
   if (typeof window === "undefined") return;
 
-  if (!hrefOrId.startsWith("#") && hrefOrId !== "top" && document.getElementById(hrefOrId) === null) {
+  if (
+    !hrefOrId.startsWith("#") &&
+    hrefOrId !== "top" &&
+    document.getElementById(hrefOrId) === null
+  ) {
     window.location.href = hrefOrId;
     return;
   }
 
   const id = hrefOrId.startsWith("#") ? hrefOrId.slice(1) : hrefOrId;
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  if (id === "top") {
-    if (prefersReduced) {
-      window.scrollTo({ top: 0 });
+  const targetEl = id === "top" ? null : document.getElementById(id);
+  if (id !== "top" && !targetEl) return;
+
+  const jumpToTarget = () => {
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
-    gsap.to(window, {
-      scrollTo: { y: 0, autoKill: true },
-      duration: 0.9,
-      ease: "power3.inOut",
-    });
-    return;
-  }
-
-  const targetEl = document.getElementById(id);
-  if (!targetEl) return;
-
-  const triggerArrivalPulse = () => {
-    targetEl.classList.remove("section-arrival-pulse");
-    void targetEl.offsetWidth;
-    targetEl.classList.add("section-arrival-pulse");
-    window.setTimeout(() => {
-      targetEl.classList.remove("section-arrival-pulse");
-    }, 1100);
+    if (targetEl) {
+      const top =
+        targetEl.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    }
   };
 
   if (prefersReduced) {
-    targetEl.scrollIntoView();
-    triggerArrivalPulse();
+    jumpToTarget();
     return;
   }
 
-  const distance = Math.abs(
-    targetEl.getBoundingClientRect().top + window.scrollY - window.scrollY
-  );
-  const duration = Math.min(1.15, Math.max(0.65, distance / 1800));
+  const mainEl = document.querySelector("main") as HTMLElement | null;
+  if (!mainEl) {
+    jumpToTarget();
+    return;
+  }
 
-  gsap.to(window, {
-    scrollTo: { y: targetEl, offsetY: 76, autoKill: true },
-    duration,
-    ease: "power3.inOut",
-    onComplete: triggerArrivalPulse,
-  });
+  if (isSwitching) {
+    jumpToTarget();
+    return;
+  }
+  isSwitching = true;
+
+  // Phase 1: Dissolve & Blur Out (200ms)
+  mainEl.style.transition =
+    "opacity 200ms ease, filter 200ms ease, transform 200ms ease";
+  mainEl.style.opacity = "0.28";
+  mainEl.style.filter = "blur(10px)";
+  mainEl.style.transform = "scale(0.992)";
+
+  window.setTimeout(() => {
+    // Phase 2: Switch cleanly to target section
+    jumpToTarget();
+
+    // Phase 3: Focus & Crystallize In (340ms)
+    requestAnimationFrame(() => {
+      mainEl.style.transition =
+        "opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1)";
+      mainEl.style.opacity = "1";
+      mainEl.style.filter = "blur(0px)";
+      mainEl.style.transform = "scale(1)";
+
+      window.setTimeout(() => {
+        mainEl.style.transition = "";
+        mainEl.style.opacity = "";
+        mainEl.style.filter = "";
+        mainEl.style.transform = "";
+        isSwitching = false;
+      }, 360);
+    });
+  }, 210);
 }

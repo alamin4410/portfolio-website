@@ -364,7 +364,10 @@ export function AutomationSandbox() {
           </div>
         </div>
 
-        <div className="gsap-sandbox-reveal rounded-3xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-7 shadow-xs space-y-6">
+        <div
+          key={blueprint.id}
+          className="focus-blur-in gsap-sandbox-reveal rounded-3xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-7 shadow-xs space-y-6"
+        >
           {/* Top Bar: Run Controls & ROI Comparison */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
             <div className="flex flex-wrap items-center gap-2.5">

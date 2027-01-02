@@ -117,7 +117,10 @@ export function ProjectGrid({
           </div>
         </div>
 
-        <div className="divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
+        <div
+          key={activeCategory}
+          className="focus-blur-in divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]"
+        >
           {filteredProjects.map((project, idx) => {
             const isReversed = idx % 2 === 1;
             return (
